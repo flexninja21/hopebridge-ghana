@@ -11,8 +11,8 @@ export default async function SettingsPage() {
   return (
     <AppShell role="DONOR" name={session.fullName}>
       <PageIntro title="Privacy and settings">
-        You can withdraw your donor intention at any time. Withdrawn records are excluded
-        from preliminary matching.
+        You can withdraw your donor intention at any time. Consent is recorded
+        immediately; open potential matches are then superseded and staff are notified.
       </PageIntro>
       <div className="card p-6">
         <h2 className="font-semibold">Privacy</h2>

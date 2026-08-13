@@ -41,6 +41,7 @@ export const MatchStatuses = {
   APPROVED_BY_AUTHORISED_HEALTHCARE_TEAM:
     "APPROVED_BY_AUTHORISED_HEALTHCARE_TEAM",
   COMPLETED: "COMPLETED",
+  SUPERSEDED: "SUPERSEDED",
 } as const;
 
 export const ReviewActions = {
@@ -50,6 +51,10 @@ export const ReviewActions = {
   MARK_FOR_FURTHER_REVIEW: "MARK_FOR_FURTHER_REVIEW",
   APPROVE_BY_HEALTHCARE_TEAM: "APPROVE_BY_HEALTHCARE_TEAM",
   MARK_COMPLETED: "MARK_COMPLETED",
+} as const;
+
+export const SagaActions = {
+  SUPERSEDE_BY_WITHDRAW: "SUPERSEDE_BY_WITHDRAW",
 } as const;
 
 export const ConsentStatuses = {
@@ -80,6 +85,8 @@ export function labelFor(status: string): string {
     REJECTED_PRELIMINARY_MATCH: "Preliminary Match Rejected",
     APPROVED_BY_AUTHORISED_HEALTHCARE_TEAM:
       "Approved by Authorised Healthcare Team",
+    SUPERSEDED: "Superseded — donor withdrew consent",
+    SUPERSEDE_BY_WITHDRAW: "Superseded by donor withdraw",
     START_CLINICAL_REVIEW: "Start Clinical Review",
     REQUEST_ADDITIONAL_VERIFICATION: "Request Additional Verification",
     REJECT_PRELIMINARY_MATCH: "Reject Preliminary Match",
@@ -133,6 +140,7 @@ export function statusTone(
       DonorStatuses.WITHDRAWN,
       OrganisationStatuses.REJECTED,
       MatchStatuses.REJECTED_PRELIMINARY_MATCH,
+      MatchStatuses.SUPERSEDED,
       UserStatuses.SUSPENDED,
     ].includes(status as never)
   ) {

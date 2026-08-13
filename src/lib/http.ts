@@ -19,6 +19,10 @@ export function jsonError(message: string | undefined, status = 400) {
   return Response.json({ error: message ?? "Request failed." }, { status });
 }
 
+export function jsonFromService(result: { error: string; status?: number }) {
+  return jsonError(result.error, result.status ?? 400);
+}
+
 export function clientIp(request: Request): string | null {
   return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
 }

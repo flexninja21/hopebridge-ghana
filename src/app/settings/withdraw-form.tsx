@@ -9,7 +9,7 @@ export default function WithdrawForm() {
 
   async function withdraw(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!confirm("Withdraw your donor intention? You will be excluded from preliminary matching.")) {
+    if (!confirm("Withdraw your donor intention? Open potential matches will be superseded. You will be excluded from preliminary matching.")) {
       return;
     }
     const form = new FormData(event.currentTarget);

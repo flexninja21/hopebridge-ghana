@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { reviewMatch } from "@/server/match.service";
 import { matchReviewSchema } from "@/lib/validations";
-import { jsonError, parseJson } from "@/lib/http";
+import { jsonError, jsonFromService, parseJson } from "@/lib/http";
 import { apiRole } from "@/lib/api-guard";
 import { Roles } from "@/lib/status";
 
@@ -23,6 +23,6 @@ export async function POST(
     action: parsed.data.action,
     notes: parsed.data.notes,
   });
-  if ("error" in result) return jsonError(result.error);
+  if ("error" in result) return jsonFromService(result);
   return Response.json(result);
 }

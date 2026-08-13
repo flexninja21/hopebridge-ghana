@@ -265,3 +265,19 @@ model SystemConfig {
   key   String @unique
   value String
 }
+
+model DomainEvent {
+  id          String    @id @default(cuid())
+  type        String
+  aggregate   String
+  aggregateId String
+  payloadJson String
+  status      String    @default("PENDING")
+  attempts    Int       @default(0)
+  processedAt DateTime?
+  lastError   String?
+  createdAt   DateTime  @default(now())
+
+  @@index([status, createdAt])
+  @@index([aggregate, aggregateId])
+}

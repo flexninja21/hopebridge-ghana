@@ -15,4 +15,4 @@ Constraint: Production platform. Remaining debt is listed so it can be paid down
 | TD-09 | Educational CMS not built | Should-have deferred | FAQ is static | Low | Admin-managed articles table |
 | TD-10 | Session secret in local `.env` | Local convenience | Unsafe if copied to production | High | Generate per-environment secret; never commit |
 
-Architecture is intentionally easy to extend: matching config is data-driven, notify/audit are isolated modules, and REST endpoints already encode RBAC.
+Architecture is intentionally easy to extend: matching config is data-driven, notify/audit are isolated modules, REST endpoints encode RBAC, and withdraw uses an outbox plus compensating saga.

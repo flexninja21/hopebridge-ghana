@@ -9,8 +9,9 @@ Modular monolith. One Next.js application, one relational database, clear servic
 1. **UI** — App Router pages (server components) + small client forms
 2. **API** — REST route handlers under `src/app/api`
 3. **Services** — `src/server/*.service.ts`
-4. **Domain helpers** — matching, validation, Ghana reference data
-5. **Persistence** — Prisma models
+4. **Domain helpers** — matching, validation, Ghana reference data, state machines
+5. **Persistence** — Prisma models plus a `DomainEvent` outbox
+6. **Sagas** — compensating workflows (`src/server/sagas`) driven from the outbox
 
 ## Key design choice vs LifeLink
 
@@ -22,7 +23,7 @@ That keeps matching, RBAC, consent and audit in one platform while leaving clini
 
 ## Database
 
-Relational entities: User, DonorProfile, DonorPreference, NextOfKin, ConsentRecord, HealthcareOrganisation, HealthcareStaff, DonationCase, OrganType, Region, PotentialMatch, MatchReview, Notification, AuditLog, VerificationRecord, SystemConfig.
+Relational entities: User, DonorProfile, DonorPreference, NextOfKin, ConsentRecord, HealthcareOrganisation, HealthcareStaff, DonationCase, OrganType, Region, PotentialMatch, MatchReview, Notification, AuditLog, VerificationRecord, SystemConfig, DomainEvent.
 
 Identifiers used in staff UIs:
 
@@ -44,6 +45,28 @@ Default required factors:
 - Same Ghanaian region
 
 Configurable in Admin → Settings. Output status is always a potential match pending clinical review until a human records a review action.
+
+## State machines
+
+Illegal transitions are rejected in the service layer (`src/lib/state-machine.ts`). Same-status updates are idempotent.
+
+| Machine | Legal path | Terminal |
+| --- | --- | --- |
+| Donor | `REGISTERED_AWAITING_VERIFICATION` → `VERIFIED_DONOR` → `WITHDRAWN` | `WITHDRAWN` |
+| Organisation | `PENDING_VERIFICATION` → `VERIFIED` or `REJECTED` | both |
+| Match | queued → clinical review → approved → completed | `COMPLETED`, `REJECTED_PRELIMINARY_MATCH`, `SUPERSEDED` |
+| Case | `ACTIVE` → `CLINICAL_REVIEW` → `APPROVED_BY_HEALTHCARE_TEAM` → `COMPLETED` | `COMPLETED`, `WITHDRAWN` |
+
+A match cannot be approved until clinical review has started. Staff UIs only list legal next actions.
+
+## Withdraw saga
+
+Withdraw is a two-phase process so consent cannot be undone if a later step fails.
+
+1. **Commit** in one transaction: donor → `WITHDRAWN`, audit row, `DomainEvent` outbox (`DONOR_INTENTION_WITHDRAWN`, status `PENDING`).
+2. **Compensate** (`src/server/sagas/withdraw.saga.ts`): supersede open matches, notify hospital staff, notify the donor, write a saga-completed audit. Steps are recorded on the event payload and retried if notification fails.
+
+The hospital case stays open. Completed or already-rejected matches are left unchanged. Re-running the saga is idempotent.
 
 ## API (role-protected)
 

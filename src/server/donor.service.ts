@@ -3,8 +3,11 @@ import { hashPassword } from "@/lib/password";
 import { writeAuditLog } from "@/lib/audit";
 import { notifyUser } from "@/lib/notify";
 import { CONSENT_STATEMENTS, CONSENT_VERSION } from "@/lib/ghana";
+import { DomainEventTypes } from "@/lib/events";
+import { asTransitionError, assertDonorTransition } from "@/lib/state-machine";
 import { DonorStatuses, Roles, UserStatuses, ConsentStatuses } from "@/lib/status";
 import { setSessionCookie } from "@/lib/session";
+import { processDomainEvent, withdrawPayload } from "@/server/events";
 import type { donorRegisterSchema } from "@/lib/validations";
 import type { z } from "zod";
 
@@ -173,29 +176,58 @@ export async function updateDonorPreferences(
 export async function withdrawDonorIntention(userId: string, reason?: string) {
   const donor = await prisma.donorProfile.findUnique({ where: { userId } });
   if (!donor) return { error: "Donor profile not found." as const };
+  if (donor.status === DonorStatuses.WITHDRAWN) {
+    return { error: "This donor intention has already been withdrawn." as const };
+  }
 
-  await prisma.donorProfile.update({
-    where: { id: donor.id },
-    data: {
-      status: DonorStatuses.WITHDRAWN,
-      consentStatus: ConsentStatuses.WITHDRAWN,
-      withdrawnAt: new Date(),
-      withdrawnReason: reason || "Withdrawn by registrant",
-    },
+  try {
+    assertDonorTransition(donor.status, DonorStatuses.WITHDRAWN);
+  } catch (error) {
+    return asTransitionError(error) ?? { error: "Could not withdraw." as const };
+  }
+
+  const reasonText = reason || "Withdrawn by registrant";
+  const event = await prisma.$transaction(async (tx) => {
+    await tx.donorProfile.update({
+      where: { id: donor.id },
+      data: {
+        status: DonorStatuses.WITHDRAWN,
+        consentStatus: ConsentStatuses.WITHDRAWN,
+        withdrawnAt: new Date(),
+        withdrawnReason: reasonText,
+      },
+    });
+    await tx.auditLog.create({
+      data: {
+        actorUserId: userId,
+        action: "DONOR_INTENTION_WITHDRAWN",
+        resource: "DonorProfile",
+        resourceId: donor.id,
+        status: "SUCCESS",
+        metadata: JSON.stringify({
+          previousStatus: donor.status,
+          reason: reasonText,
+        }),
+      },
+    });
+    return tx.domainEvent.create({
+      data: {
+        type: DomainEventTypes.DONOR_INTENTION_WITHDRAWN,
+        aggregate: "DonorProfile",
+        aggregateId: donor.id,
+        payloadJson: JSON.stringify(
+          withdrawPayload({
+            userId,
+            registrationRef: donor.registrationRef,
+            reason: reasonText,
+            previousStatus: donor.status,
+          }),
+        ),
+      },
+    });
   });
 
-  await notifyUser({
-    userId,
-    type: "PROFILE_UPDATE",
-    title: "Donor intention withdrawn",
-    body: "Your donor intention has been withdrawn. You will no longer be included in preliminary matching.",
-  });
-  await writeAuditLog({
-    actorUserId: userId,
-    action: "DONOR_INTENTION_WITHDRAWN",
-    resource: "DonorProfile",
-    resourceId: donor.id,
-  });
-
+  // Compensations may retry; they must not undo the withdraw above.
+  await processDomainEvent(event.id);
   return { ok: true as const };
 }

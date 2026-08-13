@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/db";
 import { writeAuditLog } from "@/lib/audit";
 import { notifyUser } from "@/lib/notify";
+import { asTransitionError, assertDonorTransition, assertUserTransition } from "@/lib/state-machine";
 import { DonorStatuses } from "@/lib/status";
 
 export async function verifyDonor(
@@ -12,16 +13,24 @@ export async function verifyDonor(
   const donor = await prisma.donorProfile.findUnique({ where: { id: donorProfileId } });
   if (!donor) return { error: "Donor not found." as const };
 
-  const status =
+  const nextStatus =
     decision === "VERIFIED"
       ? DonorStatuses.VERIFIED_DONOR
       : DonorStatuses.REGISTERED_AWAITING_VERIFICATION;
+
+  try {
+    assertDonorTransition(donor.status, nextStatus);
+  } catch (error) {
+    return (
+      asTransitionError(error) ?? { error: "Could not update donor status." as const }
+    );
+  }
 
   await prisma.$transaction([
     prisma.donorProfile.update({
       where: { id: donorProfileId },
       data: {
-        status: decision === "VERIFIED" ? DonorStatuses.VERIFIED_DONOR : donor.status,
+        status: nextStatus,
       },
     }),
     prisma.verificationRecord.create({
@@ -34,13 +43,6 @@ export async function verifyDonor(
       },
     }),
   ]);
-
-  if (decision === "REJECTED") {
-    await prisma.donorProfile.update({
-      where: { id: donorProfileId },
-      data: { status: DonorStatuses.REGISTERED_AWAITING_VERIFICATION },
-    });
-  }
 
   await notifyUser({
     userId: donor.userId,
@@ -60,7 +62,7 @@ export async function verifyDonor(
     action: decision === "VERIFIED" ? "DONOR_VERIFIED" : "DONOR_VERIFICATION_REJECTED",
     resource: "DonorProfile",
     resourceId: donorProfileId,
-    metadata: { notes, status },
+    metadata: { notes, status: nextStatus },
   });
 
   return { ok: true as const };
@@ -124,6 +126,15 @@ export async function setUserStatus(
   status: "ACTIVE" | "SUSPENDED",
   actorUserId: string,
 ) {
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  if (!user) return { error: "User not found." as const };
+  try {
+    assertUserTransition(user.status, status);
+  } catch (error) {
+    return (
+      asTransitionError(error) ?? { error: "Could not update user status." as const }
+    );
+  }
   await prisma.user.update({ where: { id: userId }, data: { status } });
   await writeAuditLog({
     actorUserId,
@@ -140,4 +151,5 @@ export async function setUserStatus(
         ? "A system administrator suspended this account."
         : "A system administrator reactivated this account.",
   });
+  return { ok: true as const };
 }

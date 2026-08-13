@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { verifyDonor } from "@/server/admin.service";
 import { verificationSchema } from "@/lib/validations";
-import { jsonError, parseJson } from "@/lib/http";
+import { jsonError, jsonFromService, parseJson } from "@/lib/http";
 import { apiRole } from "@/lib/api-guard";
 import { Roles } from "@/lib/status";
 
@@ -15,6 +15,6 @@ export async function POST(
   const parsed = verificationSchema.safeParse(await parseJson(request));
   if (!parsed.success) return jsonError("Provide a valid decision.");
   const result = await verifyDonor(id, auth.session.id, parsed.data.decision, parsed.data.notes);
-  if ("error" in result) return jsonError(result.error);
+  if ("error" in result) return jsonFromService(result);
   return Response.json({ ok: true });
 }

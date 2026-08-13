@@ -1,7 +1,7 @@
 import { setUserStatus } from "@/server/admin.service";
 import { apiRole } from "@/lib/api-guard";
 import { Roles } from "@/lib/status";
-import { jsonError, parseJson } from "@/lib/http";
+import { jsonError, jsonFromService, parseJson } from "@/lib/http";
 
 export async function POST(
   request: Request,
@@ -17,6 +17,7 @@ export async function POST(
   if (id === auth.session.id) {
     return jsonError("You cannot change your own account status.");
   }
-  await setUserStatus(id, body.status, auth.session.id);
+  const result = await setUserStatus(id, body.status, auth.session.id);
+  if (result && "error" in result) return jsonFromService(result);
   return Response.json({ ok: true });
 }

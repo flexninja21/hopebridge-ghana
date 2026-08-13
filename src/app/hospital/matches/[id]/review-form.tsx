@@ -2,9 +2,17 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ReviewActions, labelFor } from "@/lib/status";
+import { labelFor } from "@/lib/status";
 
-export default function MatchReviewForm({ matchId }: { matchId: string }) {
+export default function MatchReviewForm({
+  matchId,
+  actions,
+  reviewable,
+}: {
+  matchId: string;
+  actions: string[];
+  reviewable: boolean;
+}) {
   const router = useRouter();
   const [message, setMessage] = useState("");
 
@@ -24,17 +32,29 @@ export default function MatchReviewForm({ matchId }: { matchId: string }) {
     if (response.ok) router.refresh();
   }
 
+  if (!reviewable) {
+    return (
+      <div className="card p-6">
+        <h2 className="font-semibold">Review closed</h2>
+        <p className="mt-2 text-sm text-[var(--ol-muted)]">
+          This potential match is no longer open. If the donor withdrew consent, the
+          match was superseded and the case remains open for other candidates.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <form className="card p-6" onSubmit={submit}>
       <h2 className="font-semibold">Record a review action</h2>
       <p className="mt-2 text-sm text-[var(--ol-muted)]">
-        These actions update the case workflow. Transplant approval is recorded by
-        the authorised healthcare team.
+        Only legal next steps for the current status are listed. Transplant
+        decisions stay with the authorised healthcare team.
       </p>
       <label className="mt-4 block">
         <span className="label">Action</span>
         <select className="select" name="action" required>
-          {Object.values(ReviewActions).map((action) => (
+          {actions.map((action) => (
             <option key={action} value={action}>{labelFor(action)}</option>
           ))}
         </select>

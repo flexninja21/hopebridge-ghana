@@ -7,6 +7,7 @@ import {
   Roles,
   UserStatuses,
 } from "@/lib/status";
+import { asTransitionError, assertOrganisationTransition } from "@/lib/state-machine";
 import type { organisationRegisterSchema } from "@/lib/validations";
 import type { z } from "zod";
 
@@ -85,6 +86,16 @@ export async function verifyOrganisation(
     decision === "VERIFIED"
       ? OrganisationStatuses.VERIFIED
       : OrganisationStatuses.REJECTED;
+
+  try {
+    assertOrganisationTransition(organisation.verificationStatus, verificationStatus);
+  } catch (error) {
+    return (
+      asTransitionError(error) ?? {
+        error: "Could not update organisation status." as const,
+      }
+    );
+  }
 
   await prisma.$transaction([
     prisma.healthcareOrganisation.update({

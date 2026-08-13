@@ -7,6 +7,7 @@ import { getMatchForStaff } from "@/server/match.service";
 import { ageBandFromDob } from "@/lib/http";
 import { MATCHING_DISCLAIMER } from "@/lib/matching";
 import { labelFor } from "@/lib/status";
+import { allowedReviewActions, isMatchReviewable } from "@/lib/state-machine";
 import MatchReviewForm from "./review-form";
 
 export default async function MatchDetailPage({
@@ -61,7 +62,11 @@ export default async function MatchDetailPage({
         </div>
       </div>
       <div className="mt-6">
-        <MatchReviewForm matchId={match.id} />
+        <MatchReviewForm
+          matchId={match.id}
+          actions={allowedReviewActions(match.status)}
+          reviewable={isMatchReviewable(match.status)}
+        />
       </div>
       <div className="card mt-6 p-5">
         <h2 className="font-semibold">Review history</h2>

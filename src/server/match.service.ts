@@ -7,10 +7,15 @@ import {
 import { writeAuditLog } from "@/lib/audit";
 import { notifyUser } from "@/lib/notify";
 import {
-  CaseStatuses,
+  asTransitionError,
+  assertCaseTransition,
+  CASE_STATUS_BY_REVIEW_ACTION,
+  isMatchReviewable,
+  nextMatchStatusForReview,
+} from "@/lib/state-machine";
+import {
   DonorStatuses,
   MatchStatuses,
-  ReviewActions,
 } from "@/lib/status";
 
 async function loadMatchingConfig(): Promise<MatchingConfig> {
@@ -124,25 +129,34 @@ export async function reviewMatch(input: {
     include: { donor: true, case: true },
   });
   if (!match) return { error: "Match not found." as const };
+  if (!isMatchReviewable(match.status)) {
+    return {
+      error: "This match is no longer open for clinical review.",
+      status: 409,
+    };
+  }
 
-  const statusByAction: Record<string, string> = {
-    START_CLINICAL_REVIEW: MatchStatuses.CLINICAL_REVIEW,
-    REQUEST_ADDITIONAL_VERIFICATION: MatchStatuses.ADDITIONAL_VERIFICATION_REQUESTED,
-    REJECT_PRELIMINARY_MATCH: MatchStatuses.REJECTED_PRELIMINARY_MATCH,
-    MARK_FOR_FURTHER_REVIEW: MatchStatuses.FURTHER_REVIEW,
-    APPROVE_BY_HEALTHCARE_TEAM: MatchStatuses.APPROVED_BY_AUTHORISED_HEALTHCARE_TEAM,
-    MARK_COMPLETED: MatchStatuses.COMPLETED,
-  };
+  let nextStatus: string;
+  try {
+    nextStatus = nextMatchStatusForReview(match.status, input.action);
+  } catch (error) {
+    return (
+      asTransitionError(error) ?? {
+        error: "Unknown review action." as const,
+      }
+    );
+  }
 
-  const nextStatus = statusByAction[input.action];
-  if (!nextStatus) return { error: "Unknown review action." as const };
-
-  const caseStatusByAction: Record<string, string> = {
-    START_CLINICAL_REVIEW: CaseStatuses.CLINICAL_REVIEW,
-    APPROVE_BY_HEALTHCARE_TEAM: CaseStatuses.APPROVED_BY_HEALTHCARE_TEAM,
-    MARK_COMPLETED: CaseStatuses.COMPLETED,
-    REJECT_PRELIMINARY_MATCH: CaseStatuses.ACTIVE,
-  };
+  let nextCaseStatus: string | undefined;
+  const proposedCaseStatus = CASE_STATUS_BY_REVIEW_ACTION[input.action];
+  if (proposedCaseStatus) {
+    try {
+      assertCaseTransition(match.case.status, proposedCaseStatus);
+      nextCaseStatus = proposedCaseStatus;
+    } catch (error) {
+      if (!asTransitionError(error)) throw error;
+    }
+  }
 
   await prisma.$transaction([
     prisma.potentialMatch.update({
@@ -157,11 +171,11 @@ export async function reviewMatch(input: {
         notes: input.notes,
       },
     }),
-    ...(caseStatusByAction[input.action]
+    ...(nextCaseStatus
       ? [
           prisma.donationCase.update({
             where: { id: match.caseId },
-            data: { status: caseStatusByAction[input.action] },
+            data: { status: nextCaseStatus },
           }),
         ]
       : []),

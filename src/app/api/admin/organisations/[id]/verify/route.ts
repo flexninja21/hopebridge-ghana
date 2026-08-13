@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { verifyOrganisation } from "@/server/organisation.service";
 import { verificationSchema } from "@/lib/validations";
-import { jsonError, parseJson } from "@/lib/http";
+import { jsonError, jsonFromService, parseJson } from "@/lib/http";
 import { apiRole } from "@/lib/api-guard";
 import { Roles } from "@/lib/status";
 
@@ -20,6 +20,6 @@ export async function POST(
     parsed.data.decision,
     parsed.data.notes,
   );
-  if ("error" in result) return jsonError(result.error);
+  if ("error" in result) return jsonFromService(result);
   return Response.json({ ok: true });
 }
