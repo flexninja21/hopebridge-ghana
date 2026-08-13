@@ -1,103 +1,113 @@
-import Image from "next/image";
+import Link from "next/link";
+import { PublicFooter, PublicHeader } from "@/components/PublicChrome";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div>
+      <PublicHeader />
+      <section className="bg-[linear-gradient(180deg,#0a3f3b_0%,#0e5c56_58%,#124f4a_100%)] text-white">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--ol-gold)]">
+              Ghana · National donor registry
+            </p>
+            <h1 className="display mt-4 text-4xl leading-tight md:text-6xl">
+              One decision can give someone another chance at life.
+            </h1>
+            <p className="mt-5 max-w-xl text-lg text-white/80">
+              Hopebridge Ghana is the national platform for recording a donor intention,
+              verifying healthcare organisations, and coordinating transplant cases
+              with a complete audit trail. Clinical teams make the final decision.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/register-donor" className="btn-primary bg-white text-[var(--ol-primary-dark)] hover:bg-emerald-50">
+                Become a donor
+              </Link>
+              <Link href="/hospital/register" className="btn-secondary border-white/20 bg-white/10 text-white">
+                For hospitals
+              </Link>
+            </div>
+          </div>
+          <div className="card p-6 text-[var(--ol-ink)]">
+            <p className="text-sm font-semibold">How coordination works</p>
+            <ol className="mt-4 space-y-4 text-sm">
+              {[
+                "A person registers a donor intention and next-of-kin contact.",
+                "An administrator verifies the registration.",
+                "A verified hospital creates a transplant case.",
+                "The system identifies potential matches for clinical review.",
+                "Authorised healthcare staff record the next clinical step.",
+              ].map((step, index) => (
+                <li key={step} className="flex gap-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--ol-primary)] text-xs font-bold text-white">
+                    {index + 1}
+                  </span>
+                  <span className="text-[var(--ol-muted)]">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <div className="grid gap-6 md:grid-cols-3">
+          {[
+            {
+              title: "Learn",
+              body: "Clear information about organ donation in Ghana, so families can make an informed decision together.",
+            },
+            {
+              title: "Register an intention",
+              body: "Record which organs or tissues you would like to be considered for, and keep your next of kin informed.",
+            },
+            {
+              title: "Coordinate with care",
+              body: "Verified hospitals submit cases. Matching queues potential donors for authorised clinical review.",
+            },
+          ].map((item) => (
+            <div key={item.title} className="card p-6">
+              <h2 className="display text-2xl">{item.title}</h2>
+              <p className="mt-3 text-[var(--ol-muted)]">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-white py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="display text-3xl">Why organ donation matters</h2>
+          <p className="mt-4 max-w-3xl text-[var(--ol-muted)]">
+            For many families, a recorded intention and a conversation with next of kin
+            are the first practical steps. Hopebridge Ghana coordinates donor
+            registrations and hospital cases across all 16 regions, in line with
+            applicable Ghanaian laws, regulations and clinical protocols.
+          </p>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <div className="rounded-2xl border border-[var(--ol-line)] p-5">
+              <h3 className="font-semibold">For the public</h3>
+              <p className="mt-2 text-sm text-[var(--ol-muted)]">
+                Understand what a donor intention means, protect your privacy, and keep
+                your family informed.
+              </p>
+              <Link href="/about-organ-donation" className="mt-4 inline-block text-sm font-semibold text-[var(--ol-primary)]">
+                Read about donation
+              </Link>
+            </div>
+            <div className="rounded-2xl border border-[var(--ol-line)] p-5">
+              <h3 className="font-semibold">For healthcare organisations</h3>
+              <p className="mt-2 text-sm text-[var(--ol-muted)]">
+                Register as a facility, complete administrator verification, then manage
+                cases and potential matches without exposing public identities.
+              </p>
+              <Link href="/hospital/register" className="mt-4 inline-block text-sm font-semibold text-[var(--ol-primary)]">
+                Register an organisation
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+      <PublicFooter />
     </div>
   );
 }

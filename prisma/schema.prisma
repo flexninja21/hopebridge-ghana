@@ -1,0 +1,267 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  phone        String?   @unique
+  passwordHash String
+  fullName     String
+  role         String
+  status       String    @default("ACTIVE")
+  isDemo       Boolean   @default(false)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  donorProfile    DonorProfile?
+  healthcareStaff HealthcareStaff?
+  notifications   Notification[]
+  auditLogs       AuditLog[]
+  matchReviews    MatchReview[]
+  verifications   VerificationRecord[]
+
+  @@index([role, status])
+}
+
+model Region {
+  id      String  @id @default(cuid())
+  name    String  @unique
+  capital String
+  active  Boolean @default(true)
+
+  donors         DonorProfile[]
+  organisations  HealthcareOrganisation[]
+  cases          DonationCase[]
+  potentialMatches PotentialMatch[]
+}
+
+model OrganType {
+  id          String  @id @default(cuid())
+  code        String  @unique
+  name        String
+  description String
+  active      Boolean @default(true)
+
+  preferences DonorPreference[]
+  cases       DonationCase[]
+  matches     PotentialMatch[]
+}
+
+model DonorProfile {
+  id                    String   @id @default(cuid())
+  userId                String   @unique
+  registrationRef       String   @unique
+  dateOfBirth           String
+  regionId              String
+  city                  String
+  preferredLanguage     String   @default("English")
+  status                String   @default("REGISTERED_AWAITING_VERIFICATION")
+  consentStatus         String   @default("GIVEN")
+  profileCompleteness   Int      @default(70)
+  bloodTypeSelfReported String?
+  isDemo                Boolean  @default(false)
+  withdrawnAt           DateTime?
+  withdrawnReason       String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  user            User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  region          Region               @relation(fields: [regionId], references: [id])
+  nextOfKin       NextOfKin?
+  preferences     DonorPreference[]
+  consents         ConsentRecord[]
+  potentialMatches PotentialMatch[]
+
+  @@index([status, regionId])
+  @@index([registrationRef])
+}
+
+model DonorPreference {
+  id             String   @id @default(cuid())
+  donorProfileId String
+  organTypeId    String
+  intended       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  donor     DonorProfile @relation(fields: [donorProfileId], references: [id], onDelete: Cascade)
+  organType OrganType    @relation(fields: [organTypeId], references: [id])
+
+  @@unique([donorProfileId, organTypeId])
+}
+
+model NextOfKin {
+  id             String @id @default(cuid())
+  donorProfileId String @unique
+  fullName       String
+  relationship   String
+  phone          String
+  email          String?
+
+  donor DonorProfile @relation(fields: [donorProfileId], references: [id], onDelete: Cascade)
+}
+
+model ConsentRecord {
+  id             String   @id @default(cuid())
+  donorProfileId String
+  version        String
+  statementsJson String
+  acceptedAt     DateTime @default(now())
+
+  donor DonorProfile @relation(fields: [donorProfileId], references: [id], onDelete: Cascade)
+}
+
+model HealthcareOrganisation {
+  id                  String   @id @default(cuid())
+  organisationRef     String   @unique
+  name                String
+  facilityType        String
+  regionId            String
+  city                String
+  address             String
+  officialContactName String
+  telephone           String
+  email               String
+  authorisedRepName   String
+  authorisedRepRole   String
+  verificationStatus  String   @default("PENDING_VERIFICATION")
+  verificationNotes   String?
+  isDemo              Boolean  @default(false)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  region        Region                 @relation(fields: [regionId], references: [id])
+  staff HealthcareStaff[]
+  cases DonationCase[]
+
+  @@index([verificationStatus, regionId])
+}
+
+model HealthcareStaff {
+  id             String @id @default(cuid())
+  userId         String @unique
+  organisationId String
+  jobTitle       String
+
+  user         User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organisation HealthcareOrganisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  casesCreated DonationCase[]
+}
+
+model DonationCase {
+  id               String   @id @default(cuid())
+  caseRef          String   @unique
+  organisationId   String
+  createdByStaffId String
+  organTypeId      String
+  regionId         String
+  city             String?
+  recipientRef     String
+  status           String   @default("ACTIVE")
+  urgencyLabel     String   @default("ROUTINE")
+  administrativeNotes String?
+  isDemo           Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  organisation HealthcareOrganisation @relation(fields: [organisationId], references: [id])
+  createdBy    HealthcareStaff        @relation(fields: [createdByStaffId], references: [id])
+  organType    OrganType              @relation(fields: [organTypeId], references: [id])
+  region       Region                 @relation(fields: [regionId], references: [id])
+  matches      PotentialMatch[]
+
+  @@index([status, organTypeId, regionId])
+}
+
+model PotentialMatch {
+  id               String   @id @default(cuid())
+  matchRef         String   @unique
+  caseId           String
+  donorProfileId   String
+  organTypeId      String
+  regionId         String
+  matchFactorsJson String
+  score            Int      @default(0)
+  status           String   @default("POTENTIAL_MATCH_CLINICAL_REVIEW_REQUIRED")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  case         DonationCase  @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  donor        DonorProfile  @relation(fields: [donorProfileId], references: [id])
+  organType    OrganType     @relation(fields: [organTypeId], references: [id])
+  region       Region        @relation(fields: [regionId], references: [id])
+  reviews      MatchReview[]
+
+  @@unique([caseId, donorProfileId])
+  @@index([status])
+}
+
+model MatchReview {
+  id             String   @id @default(cuid())
+  matchId        String
+  reviewerUserId String
+  action         String
+  notes          String?
+  createdAt      DateTime @default(now())
+
+  match    PotentialMatch @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  reviewer User           @relation(fields: [reviewerUserId], references: [id])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  title     String
+  body      String
+  type      String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorUserId String?
+  action     String
+  resource   String
+  resourceId String?
+  status     String
+  metadata   String?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  actor User? @relation(fields: [actorUserId], references: [id])
+
+  @@index([createdAt])
+  @@index([resource, resourceId])
+}
+
+model VerificationRecord {
+  id             String   @id @default(cuid())
+  entityType     String
+  entityId       String
+  reviewerUserId String
+  decision       String
+  notes          String?
+  createdAt      DateTime @default(now())
+
+  reviewer User @relation(fields: [reviewerUserId], references: [id])
+
+  @@index([entityType, entityId])
+}
+
+model SystemConfig {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hopebridge-ghana",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-04-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "hopebridge-ghana"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hopebridge-ghana",
+      "database_id": "926243bf-113c-4b07-96dd-71ffd08bb882",
+      "migrations_dir": "prisma/d1"
+    }
+  ],
+  "vars": {
+    "APP_NAME": "Hopebridge Ghana"
+  }
+}

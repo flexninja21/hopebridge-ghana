@@ -1,0 +1,5 @@
+.open-next
+.wrangler
+.tmp
+prisma/*.db
+node_modules
