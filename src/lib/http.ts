@@ -19,8 +19,9 @@ export function jsonError(message: string | undefined, status = 400) {
   return Response.json({ error: message ?? "Request failed." }, { status });
 }
 
-export function jsonFromService(result: { error: string; status?: number }) {
-  return jsonError(result.error, result.status ?? 400);
+export function jsonFromService(result: { error?: string; status?: number | string }) {
+  const httpStatus = typeof result.status === "number" ? result.status : 400;
+  return jsonError(result.error, httpStatus);
 }
 
 export function clientIp(request: Request): string | null {

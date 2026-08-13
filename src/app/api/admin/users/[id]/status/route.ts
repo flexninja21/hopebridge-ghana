@@ -18,6 +18,6 @@ export async function POST(
     return jsonError("You cannot change your own account status.");
   }
   const result = await setUserStatus(id, body.status, auth.session.id);
-  if (result && "error" in result) return jsonFromService(result);
+  if (result.error) return jsonFromService(result);
   return Response.json({ ok: true });
 }

@@ -8,6 +8,6 @@ export async function POST(request: Request) {
   if (auth.error) return auth.error;
   const body = (await parseJson<{ reason?: string }>(request)) ?? {};
   const result = await withdrawDonorIntention(auth.session.id, body.reason);
-  if ("error" in result) return jsonFromService(result);
+  if (result.error) return jsonFromService(result);
   return Response.json({ ok: true });
 }

@@ -20,6 +20,6 @@ export async function POST(
     parsed.data.decision,
     parsed.data.notes,
   );
-  if ("error" in result) return jsonFromService(result);
+  if (result.error) return jsonFromService(result);
   return Response.json({ ok: true });
 }
