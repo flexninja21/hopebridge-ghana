@@ -9,7 +9,7 @@ import { Roles } from "@/lib/status";
 
 export async function POST(request: NextRequest) {
   const ip = clientIp(request);
-  const limited = rateLimit(`donors:${ip ?? "unknown"}`, 5);
+  const limited = await rateLimit(`donors:${ip ?? "unknown"}`, 5);
   if (!limited.ok) return jsonError("Too many attempts.", 429);
 
   const body = await parseJson<unknown>(request);

@@ -6,6 +6,7 @@ import {
 } from "@/lib/matching";
 import { writeAuditLog } from "@/lib/audit";
 import { notifyUser } from "@/lib/notify";
+import { canAccessOrganisationMatch } from "@/lib/access-control";
 import {
   asTransitionError,
   assertCaseTransition,
@@ -122,6 +123,8 @@ export async function runPreliminaryMatching(caseId: string, actorUserId: string
 export async function reviewMatch(input: {
   matchId: string;
   reviewerUserId: string;
+  reviewerOrganisationId?: string;
+  isSystemAdmin: boolean;
   action: keyof typeof ReviewActions | (typeof ReviewActions)[keyof typeof ReviewActions];
   notes?: string;
 }) {
@@ -130,6 +133,18 @@ export async function reviewMatch(input: {
     include: { donor: true, case: true },
   });
   if (!match) return { error: "Match not found." as const };
+  if (
+    !canAccessOrganisationMatch({
+      isSystemAdmin: input.isSystemAdmin,
+      staffOrganisationId: input.reviewerOrganisationId,
+      matchOrganisationId: match.case.organisationId,
+    })
+  ) {
+    return {
+      error: "You do not have permission to review a match for another organisation.",
+      status: 403,
+    };
+  }
   if (!isMatchReviewable(match.status)) {
     return {
       error: "This match is no longer open for clinical review.",
@@ -200,9 +215,17 @@ export async function reviewMatch(input: {
   return { ok: true as const, status: nextStatus };
 }
 
-export async function getMatchForStaff(matchId: string) {
-  return prisma.potentialMatch.findUnique({
-    where: { id: matchId },
+export async function getMatchForStaff(
+  matchId: string,
+  organisationId?: string,
+  isSystemAdmin = false,
+) {
+  if (!isSystemAdmin && !organisationId) return null;
+
+  return prisma.potentialMatch.findFirst({
+    where: isSystemAdmin
+      ? { id: matchId }
+      : { id: matchId, case: { organisationId } },
     include: {
       organType: true,
       region: true,

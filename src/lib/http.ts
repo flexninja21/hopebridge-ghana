@@ -25,7 +25,13 @@ export function jsonFromService(result: { error?: string; status?: number | stri
 }
 
 export function clientIp(request: Request): string | null {
-  return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
+  // Vercel supplies x-vercel-forwarded-for after its trusted proxy. Retain the
+  // standard forwarded header as a local-development fallback only.
+  return (
+    request.headers.get("x-vercel-forwarded-for") ??
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    null
+  );
 }
 
 export async function parseJson<T>(request: Request): Promise<T | null> {

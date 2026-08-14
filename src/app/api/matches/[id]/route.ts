@@ -11,16 +11,12 @@ export async function GET(
   const auth = await apiRole([Roles.HEALTHCARE_STAFF, Roles.SYSTEM_ADMIN]);
   if (auth.error) return auth.error;
   const { id } = await context.params;
-  const match = await getMatchForStaff(id);
+  const match = await getMatchForStaff(
+    id,
+    auth.session.organisationId,
+    auth.session.role === Roles.SYSTEM_ADMIN,
+  );
   if (!match) return jsonError("Match not found.", 404);
-
-  if (
-    auth.session.role === Roles.HEALTHCARE_STAFF &&
-    auth.session.organisationId &&
-    match.case.organisation.organisationRef
-  ) {
-    // organisation check happens via case include; staff limited by organisationId at list level
-  }
 
   return Response.json({
     matchRef: match.matchRef,

@@ -6,7 +6,9 @@ import {
   readSessionToken,
   type SessionUser,
 } from "./session-token";
+import { prisma } from "./db";
 import { Roles, type Role } from "./status";
+import { hasActiveAccount } from "./access-control";
 
 export async function setSessionCookie(user: SessionUser) {
   const token = await createSessionToken(user);
@@ -29,7 +31,25 @@ export async function getSession(): Promise<SessionUser | null> {
   const store = await cookies();
   const token = store.get(SESSION_COOKIE)?.value;
   if (!token) return null;
-  return readSessionToken(token);
+  const tokenSession = await readSessionToken(token);
+  if (!tokenSession) return null;
+
+  // The JWT identifies the session, but the database remains the authority for
+  // current role, organisation membership, and suspension state. This makes a
+  // suspension effective immediately instead of waiting for JWT expiry.
+  const user = await prisma.user.findUnique({
+    where: { id: tokenSession.id },
+    include: { healthcareStaff: { select: { organisationId: true } } },
+  });
+  if (!user || !hasActiveAccount(user.status)) return null;
+
+  return {
+    id: user.id,
+    email: user.email,
+    fullName: user.fullName,
+    role: user.role as Role,
+    organisationId: user.healthcareStaff?.organisationId,
+  };
 }
 
 export async function requireSession(): Promise<SessionUser> {

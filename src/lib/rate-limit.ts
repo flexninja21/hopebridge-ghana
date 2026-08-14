@@ -1,23 +1,38 @@
-const windows = new Map<string, { count: number; resetAt: number }>();
+import { createHash } from "node:crypto";
+import { prisma } from "@/lib/db";
 
-export function rateLimit(
+/**
+ * Shared, persistent rate limit suitable for Vercel's multi-instance runtime.
+ * Keys are hashed before storage so email addresses and IPs are not retained.
+ */
+export async function rateLimit(
   key: string,
   limit = 8,
   windowMs = 60_000,
-): { ok: boolean; retryAfterSec: number } {
+): Promise<{ ok: boolean; retryAfterSec: number }> {
   const now = Date.now();
-  const current = windows.get(key);
+  const resetAt = new Date(now + windowMs);
+  const hashedKey = createHash("sha256").update(key).digest("hex");
 
-  if (!current || current.resetAt < now) {
-    windows.set(key, { count: 1, resetAt: now + windowMs });
-    return { ok: true, retryAfterSec: 0 };
-  }
+  const bucket = await prisma.$transaction(async (tx) => {
+    const current = await tx.rateLimitWindow.findUnique({ where: { key: hashedKey } });
+    if (!current || current.resetAt.getTime() <= now) {
+      return tx.rateLimitWindow.upsert({
+        where: { key: hashedKey },
+        update: { count: 1, resetAt },
+        create: { key: hashedKey, count: 1, resetAt },
+      });
+    }
+    return tx.rateLimitWindow.update({
+      where: { key: hashedKey },
+      data: { count: { increment: 1 } },
+    });
+  });
 
-  current.count += 1;
-  if (current.count > limit) {
+  if (bucket.count > limit) {
     return {
       ok: false,
-      retryAfterSec: Math.ceil((current.resetAt - now) / 1000),
+      retryAfterSec: Math.max(1, Math.ceil((bucket.resetAt.getTime() - now) / 1000)),
     };
   }
 

@@ -20,6 +20,8 @@ export async function POST(
   const result = await reviewMatch({
     matchId: id,
     reviewerUserId: auth.session.id,
+    reviewerOrganisationId: auth.session.organisationId,
+    isSystemAdmin: auth.session.role === Roles.SYSTEM_ADMIN,
     action: parsed.data.action,
     notes: parsed.data.notes,
   });

@@ -6,15 +6,22 @@ import { rateLimit } from "@/lib/rate-limit";
 
 export async function POST(request: NextRequest) {
   const ip = clientIp(request);
-  const limited = rateLimit(`login:${ip ?? "unknown"}`);
-  if (!limited.ok) {
-    return jsonError(`Too many attempts. Try again in ${limited.retryAfterSec}s.`, 429);
-  }
-
   const body = await parseJson<unknown>(request);
   const parsed = loginSchema.safeParse(body);
   if (!parsed.success) {
     return jsonError("Provide a valid email and password.");
+  }
+
+  const [ipLimit, accountLimit] = await Promise.all([
+    rateLimit(`login:ip:${ip ?? "unknown"}`, 20),
+    rateLimit(`login:email:${parsed.data.email.toLowerCase()}`, 8),
+  ]);
+  const limited = !ipLimit.ok ? ipLimit : accountLimit;
+  if (!limited.ok) {
+    return Response.json(
+      { error: `Too many attempts. Try again in ${limited.retryAfterSec}s.` },
+      { status: 429, headers: { "Retry-After": String(limited.retryAfterSec) } },
+    );
   }
 
   const result = await login(parsed.data.email, parsed.data.password, ip);

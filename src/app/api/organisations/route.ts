@@ -2,17 +2,21 @@ import { NextRequest } from "next/server";
 import { organisationRegisterSchema } from "@/lib/validations";
 import { registerOrganisation } from "@/server/organisation.service";
 import { jsonError, parseJson, clientIp } from "@/lib/http";
+import { rateLimit } from "@/lib/rate-limit";
 import { apiRole } from "@/lib/api-guard";
 import { prisma } from "@/lib/db";
 import { Roles, OrganisationStatuses } from "@/lib/status";
 
 export async function POST(request: NextRequest) {
+  const ip = clientIp(request);
+  const limited = await rateLimit(`organisations:${ip ?? "unknown"}`, 3, 60_000);
+  if (!limited.ok) return jsonError("Too many registration attempts. Please wait a moment.", 429);
   const body = await parseJson<unknown>(request);
   const parsed = organisationRegisterSchema.safeParse(body);
   if (!parsed.success) {
     return jsonError(parsed.error.issues[0]?.message ?? "Invalid organisation data.");
   }
-  const result = await registerOrganisation(parsed.data, clientIp(request));
+  const result = await registerOrganisation(parsed.data, ip);
   if ("error" in result) return jsonError(result.error);
   return Response.json(result, { status: 201 });
 }

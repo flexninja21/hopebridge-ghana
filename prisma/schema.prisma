@@ -281,3 +281,12 @@ model DomainEvent {
   @@index([status, createdAt])
   @@index([aggregate, aggregateId])
 }
+
+model RateLimitWindow {
+  key       String   @id
+  count     Int      @default(0)
+  resetAt   DateTime
+  updatedAt DateTime @updatedAt
+
+  @@index([resetAt])
+}

@@ -6,7 +6,7 @@ import { rateLimit } from "@/lib/rate-limit";
 
 export async function POST(request: NextRequest) {
   const ip = clientIp(request);
-  const limited = rateLimit(`register:${ip ?? "unknown"}`, 5, 60_000);
+  const limited = await rateLimit(`register:${ip ?? "unknown"}`, 5, 60_000);
   if (!limited.ok) {
     return jsonError("Too many registration attempts. Please wait a moment.", 429);
   }
