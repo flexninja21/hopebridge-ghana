@@ -13,11 +13,11 @@ const steps = [
   },
   {
     title: "A hospital opens a case",
-    body: "Only a verified facility can do this — a teaching hospital in Accra or Kumasi, a regional hospital in Ho, and so on. The patient is listed as a code, not a newspaper name.",
+    body: "Only a verified facility can do this: a teaching hospital in Accra or Kumasi, a regional hospital in Ho, and so on. The patient is listed as a code, not a newspaper name.",
   },
   {
     title: "The system makes a shortlist",
-    body: "It looks at organ, region and whether you are still on the registry. Every result is labelled Potential Match — Requires Clinical Review. That label is the point.",
+    body: "It looks at organ, region and whether you are still on the registry. Every result is labelled Potential Match: Clinical Review Required. That label is the point.",
   },
   {
     title: "The hospital team reviews",
@@ -34,7 +34,7 @@ export default function HowItWorksPage() {
         <Photo
           src="/images/ghana-market.jpg"
           alt="People buying and selling in a Ghanaian market"
-          caption="The registry is for these streets — not a brochure."
+          caption="The registry is for these streets, not a brochure."
           className="mb-10 min-h-64 md:min-h-80"
         />
         <PageIntro title="How it works">

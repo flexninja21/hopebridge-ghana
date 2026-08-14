@@ -17,7 +17,7 @@ export default async function ProfilePage() {
       <div className="card grid gap-4 p-6 md:grid-cols-2">
         <Info label="Name" value={donor.user.fullName} />
         <Info label="Email" value={donor.user.email} />
-        <Info label="Phone" value={donor.user.phone ?? "—"} />
+        <Info label="Phone" value={donor.user.phone ?? "Not given"} />
         <Info label="Reference" value={donor.registrationRef} />
         <div>
           <p className="text-sm text-[var(--ol-muted)]">Status</p>

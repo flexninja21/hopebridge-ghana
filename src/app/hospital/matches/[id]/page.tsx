@@ -77,7 +77,7 @@ export default async function MatchDetailPage({
             <li key={review.id}>
               {labelFor(review.action)} · {review.reviewer.role} ·{" "}
               {review.createdAt.toLocaleString("en-GB", { timeZone: "Africa/Accra" })}
-              {review.notes ? ` — ${review.notes}` : ""}
+              {review.notes ? `: ${review.notes}` : ""}
             </li>
           ))}
           {match.reviews.length === 0 && <li>No review actions yet.</li>}

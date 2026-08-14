@@ -228,7 +228,7 @@ export default function RegisterDonorForm() {
           <h2 className="display text-3xl">Your donor intention has been registered.</h2>
           <p className="mt-4">Reference: <strong>{result.registrationRef}</strong></p>
           <p className="mt-2 text-sm text-[var(--ol-muted)]">
-            Status: Registered — Awaiting Verification. An administrator still needs to
+            Status: Registered, Awaiting Verification. An administrator still needs to
             review this record. Please discuss your intention with your family or next
             of kin where appropriate.
           </p>

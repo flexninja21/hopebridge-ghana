@@ -31,14 +31,14 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,63,54,0.92)_0%,rgba(8,63,54,0.72)_48%,rgba(196,75,26,0.35)_100%)]" />
         <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
           <div>
-            <p className="text-sm text-[var(--ol-gold)]">From Accra to Tamale — all 16 regions</p>
+            <p className="text-sm text-[var(--ol-gold)]">From Accra to Tamale. All 16 regions.</p>
             <h1 className="display mt-4 text-4xl leading-tight md:text-5xl">
               Tell your family you want to donate. Then write it down here.
             </h1>
             <p className="mt-5 max-w-xl text-lg text-white/85">
               Hopebridge is the book Ghanaians use to record a donor intention.
               Teaching hospitals look here when they have a case. A doctor still
-              decides — not this website.
+              decides, not this website.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/register-donor" className="btn-clay">
@@ -55,7 +55,7 @@ export default function HomePage() {
               {[
                 "You register, name a next of kin, and say which organs you mean.",
                 "Someone at Hopebridge checks the record is complete.",
-                "A verified hospital — say Korle Bu or Komfo Anokye — opens a case.",
+                "A verified hospital, say Korle Bu or Komfo Anokye, opens a case.",
                 "The system lists people who might fit. That list is not an approval.",
                 "Doctors at the hospital take it from there.",
               ].map((step, index) => (
@@ -84,7 +84,7 @@ export default function HomePage() {
         <Photo
           src="/images/accra-seller.jpg"
           alt="A woman in Accra selling groundnuts from a tray on her head"
-          caption="Accra — the conversation usually starts at home, then on the street."
+          caption="Accra. The conversation usually starts at home, then on the street."
           className="min-h-[22rem]"
         />
         <div>
@@ -107,7 +107,7 @@ export default function HomePage() {
             <Photo
               src="/images/ghana-market.jpg"
               alt="A Ghanaian market with bead sellers, umbrellas and mobile-money signs"
-              caption="Market day — hospitals serve these same streets."
+              caption="Market day. Hospitals serve these same streets."
               className="min-h-[22rem]"
             />
           </div>

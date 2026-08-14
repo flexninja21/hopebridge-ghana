@@ -21,7 +21,7 @@ export default function AboutPage() {
         <div className="mt-8 space-y-5 text-[var(--ol-muted)]">
           <p>
             Families often decide at the hospital, late, under pressure. If you
-            have already told your people — and recorded it — that conversation
+            have already told your people, and recorded it, that conversation
             is less of a fight.
           </p>
           <p>

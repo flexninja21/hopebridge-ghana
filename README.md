@@ -2,9 +2,10 @@
 
 National donor-intention registry and hospital coordination platform for Ghana.
 
-**Tagline:** One decision can give someone another chance at life.
+Hopebridge Ghana helps people record a donor intention, helps verified healthcare organisations coordinate transplant cases, and keeps an auditable trail. Matching only queues potential donors for clinical review. Authorised healthcare teams make the transplant decision.
 
-Hopebridge Ghana helps people record a donor intention, helps verified healthcare organisations coordinate transplant cases, and keeps an auditable trail. Matching queues potential donors for clinical review. Authorised healthcare teams make the transplant decision.
+**Live application:** [https://hopebridge-ghana.vercel.app](https://hopebridge-ghana.vercel.app)  
+**Source:** [github.com/flexninja21/hopebridge-ghana](https://github.com/flexninja21/hopebridge-ghana)
 
 ## Ghanaian context
 
@@ -13,38 +14,38 @@ Hopebridge Ghana helps people record a donor intention, helps verified healthcar
 - Phone format: `+233XXXXXXXXX`
 - Date/time display: `en-GB` with Africa/Accra
 - Hospitals are verified organisations before they can access cases
-- Altruistic donation only — there is no organ marketplace
+- Altruistic donation only. There is no organ marketplace.
 
 ## Features
 
-Authentication, donor registration, donor dashboard, healthcare organisation onboarding, administrator verification, case management, configurable matching, match review, notifications, audit logs, role-based access, and a responsive Ghana-focused UI.
+Authentication, donor registration, donor dashboard, healthcare organisation onboarding, administrator verification, case management, configurable matching, match review, notifications, audit logs, role-based access, a withdraw compensating saga, and a responsive Ghana-focused UI.
 
 ## Architecture
 
-Modular monolith: Next.js App Router, server-side services, Prisma/SQLite, cookie JWT sessions.
+Modular monolith: Next.js App Router, server-side services, Prisma on Neon Postgres, cookie JWT sessions. Production runs on Vercel.
 
 ```
-Visitor → Next.js UI → REST API → domain services → SQLite
-                              ↘ audit log + in-app notifications
+Visitor → Next.js UI → REST API → domain services → Neon Postgres
+                              ↘ audit log + in-app notifications + DomainEvent outbox
 ```
 
 Matching results are always labelled:
 
-`Potential Match — Requires Clinical Review`
+`Potential Match: Clinical Review Required`
 
 ## Starter accounts
 
 Password for seeded accounts: `Hopebridge2026!`
 
-| Role | Email |
-| --- | --- |
-| System administrator | admin@hopebridge.demo |
-| Harbourview staff (Accra) | staff.accra@hopebridge.demo |
-| Ridgeview staff (Kumasi) | staff.kumasi@hopebridge.demo |
-| Verified donor, Greater Accra | ama.mensah@hopebridge.demo |
-| Verified donor, Ashanti | kwame.boateng@hopebridge.demo |
-| Pending donor, Northern | fatima.abdulai@hopebridge.demo |
-| Verified donor, Central | kojo.owusu@hopebridge.demo |
+| Role | Email | Open after login |
+| --- | --- | --- |
+| System administrator | `admin@hopebridge.demo` | `/admin` |
+| Harbourview staff (Accra) | `staff.accra@hopebridge.demo` | `/hospital/dashboard` |
+| Ridgeview staff (Kumasi) | `staff.kumasi@hopebridge.demo` | `/hospital/dashboard` |
+| Verified donor, Greater Accra | `ama.mensah@hopebridge.demo` | `/dashboard` |
+| Verified donor, Ashanti | `kwame.boateng@hopebridge.demo` | `/dashboard` |
+| Pending donor, Northern | `fatima.abdulai@hopebridge.demo` | `/dashboard` |
+| Verified donor, Central | `kojo.owusu@hopebridge.demo` | `/dashboard` |
 
 ## Setup
 
@@ -63,10 +64,10 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-- `npm run dev` — local server
-- `npm run build` / `npm start` — production build
-- `npm test` — unit tests for matching, validation and Ghana helpers
-- `npm run db:setup` — create the database schema and load initial registry data
+- `npm run dev`: local server
+- `npm run build` / `npm start`: production build
+- `npm test`: unit tests for matching, validation, Ghana helpers, state machines and access control
+- `npm run db:setup`: create the database schema and load initial registry data
 
 ## Security
 
@@ -77,36 +78,31 @@ Open [http://localhost:3000](http://localhost:3000).
 - Rate limiting on login and registration
 - Healthcare staff see donor **references**, region and age band
 
-## Deployment (Cloudflare)
+## Deployment
 
-The app runs on **Cloudflare Workers** via OpenNext. Production data is stored in **Cloudflare D1**.
+Production is **Vercel** with **Neon Postgres**.
 
-This project is already wired up (`wrangler.jsonc`, D1 database `hopebridge-ghana`, starter data loaded).
+| Item | Value |
+| --- | --- |
+| Live URL | https://hopebridge-ghana.vercel.app |
+| Admin | https://hopebridge-ghana.vercel.app/admin |
+| Hospital workspace | https://hopebridge-ghana.vercel.app/hospital/dashboard |
+| Repository | https://github.com/flexninja21/hopebridge-ghana |
 
-### First-time public URL
+Local development uses the same Prisma schema against `DATABASE_URL` (Neon or another Postgres instance).
 
-New Cloudflare accounts must register a `workers.dev` subdomain once:
+## CSCD602 examination pack
 
-1. Open [Workers onboarding](https://dash.cloudflare.com/d0b467d03ee40acbf62f3bd1187f32ff/workers/onboarding)
-2. Choose a subdomain (for example `hopebridgegh`)
-3. From this folder run:
+Student: **Edem Kofi Afflu** (22424139)
 
-```bash
-nvm use
-npm run cf:deploy
-```
+SAKAI folder: `submission/22424139_HopebridgeGhana/`
 
-The live URL will be:
-
-`https://hopebridge-ghana.<your-subdomain>.workers.dev`
-
-Starter logins (password `Hopebridge2026!`): `admin@hopebridge.demo`, `staff.accra@hopebridge.demo`, `ama.mensah@hopebridge.demo`.
-
-Local development is unchanged: `npm run dev` still uses SQLite on disk.
-
-## Documentation
-
-- `docs/REQUIREMENTS.md` — stakeholders and requirements
-- `docs/ARCHITECTURE.md` — design, database, API
-- `docs/TECHNICAL_DEBT.md` — debt register
-- `docs/TEST_PLAN.md` — testing approach
+| Exam file | Path |
+| --- | --- |
+| Project documentation | `submission/22424139_HopebridgeGhana/Project_Documentation.pdf` |
+| SRS | `submission/22424139_HopebridgeGhana/SRS.pdf` |
+| Testing report | `submission/22424139_HopebridgeGhana/Testing_Report.pdf` |
+| Technical debt plan | `submission/22424139_HopebridgeGhana/Technical_Debt_Plan.pdf` |
+| User manual | `submission/22424139_HopebridgeGhana/User_Manual.pdf` |
+| Deployment and source links | `submission/22424139_HopebridgeGhana/Deployment_and_Source_Links.txt` |
+| Architecture (supporting) | `submission/22424139_HopebridgeGhana/Supporting_Files/Architecture.pdf` |

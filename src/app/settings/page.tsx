@@ -18,7 +18,7 @@ export default async function SettingsPage() {
         <h2 className="font-semibold">Privacy</h2>
         <p className="mt-2 text-sm text-[var(--ol-muted)]">
           Donor identity is not shown on public pages. Healthcare staff reviewing a
-          potential match see a registration reference, region and age band — not a
+          potential match see a registration reference, region and age band, not a
           public profile.
         </p>
       </div>

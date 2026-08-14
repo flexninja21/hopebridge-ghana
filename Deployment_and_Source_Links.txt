@@ -1,0 +1,13 @@
+Student Name: Edem Kofi Afflu
+Student ID: 22424139
+Project Title: Hopebridge Ghana: National Donor-Intention Registry and Hospital Coordination Platform
+Live Application: https://hopebridge-ghana.vercel.app
+Admin URL: https://hopebridge-ghana.vercel.app/admin
+Hospital URL: https://hopebridge-ghana.vercel.app/hospital/dashboard
+Test Username: ama.mensah@hopebridge.demo
+Test Password: Hopebridge2026!
+Staff Username: staff.accra@hopebridge.demo
+Staff Password: Hopebridge2026!
+Admin Username: admin@hopebridge.demo
+Admin Password: Hopebridge2026!
+Source Code Repository: https://github.com/flexninja21/hopebridge-ghana
