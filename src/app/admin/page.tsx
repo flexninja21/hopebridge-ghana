@@ -30,7 +30,7 @@ export default async function AdminPage() {
         {cards.map(([label, value]) => (
           <div key={label} className="card p-5">
             <p className="text-sm text-[var(--ol-muted)]">{label}</p>
-            <p className="mt-2 display text-4xl">{value}</p>
+            <p className="mt-2 display text-4xl text-[var(--ol-clay)]">{value}</p>
           </div>
         ))}
       </div>
@@ -45,7 +45,7 @@ export default async function AdminPage() {
               </div>
               <div className="h-2 rounded-full bg-[var(--ol-line)]">
                 <div
-                  className="h-2 rounded-full bg-[var(--ol-primary)]"
+                  className="h-2 rounded-full bg-[var(--ol-clay)]"
                   style={{ width: `${(row.count / max) * 100}%` }}
                 />
               </div>

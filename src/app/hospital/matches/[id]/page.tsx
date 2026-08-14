@@ -55,7 +55,9 @@ export default async function MatchDetailPage({
             {factors.map((factor) => (
               <li key={factor.code} className="flex justify-between gap-3">
                 <span>{factor.label}</span>
-                <strong>{factor.matched ? "Yes" : "No"}</strong>
+                <strong className={factor.matched ? "text-[var(--ol-primary)]" : "text-[var(--ol-clay)]"}>
+                  {factor.matched ? "Yes" : "No"}
+                </strong>
               </li>
             ))}
           </ul>

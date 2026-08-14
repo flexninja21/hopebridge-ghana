@@ -50,7 +50,8 @@ export function AppShell({
 
   return (
     <div className="min-h-screen bg-[var(--background)]">
-      <header className="border-b border-[var(--ol-line)] bg-[var(--ol-primary-dark)] text-white">
+      <header className="bg-[var(--ol-primary-dark)] text-white">
+        <div className="kente-bar" />
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <Logo href={items[0].href} light />
           <div className="flex items-center gap-3 text-sm">
@@ -60,7 +61,7 @@ export function AppShell({
             </button>
           </div>
         </div>
-        <nav className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 pb-2">
+        <nav className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 pb-3">
           {items.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
@@ -68,7 +69,9 @@ export function AppShell({
                 key={item.href}
                 href={item.href}
                 className={`whitespace-nowrap rounded-full px-3 py-2 text-sm ${
-                  active ? "bg-white text-[var(--ol-primary-dark)]" : "text-white/80 hover:bg-white/10"
+                  active
+                    ? "bg-[var(--ol-clay)] text-white"
+                    : "text-white/80 hover:bg-white/10"
                 }`}
               >
                 {item.label}

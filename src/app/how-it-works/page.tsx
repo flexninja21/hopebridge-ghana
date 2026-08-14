@@ -1,26 +1,27 @@
 import { PublicFooter, PublicHeader } from "@/components/PublicChrome";
 import { PageIntro } from "@/components/PageIntro";
+import { Photo } from "@/components/Photo";
 
 const steps = [
   {
-    title: "Register a donor intention",
-    body: "Share basic details, preferred organs or tissues, next-of-kin contact and consent. You receive a registration reference that hospitals can use without exposing your public identity.",
+    title: "You register",
+    body: "Name, region, next of kin, and which organs you mean. You get a reference like HB-D-00012. Hospitals use that number instead of putting your identity on a public page.",
   },
   {
-    title: "Administrator verification",
-    body: "A system administrator reviews the registration. Verified Donor means the record is complete and accepted onto the registry.",
+    title: "Hopebridge checks the record",
+    body: "Someone confirms the form is complete. “Verified donor” means the paperwork is in order. It is not a medical pass.",
   },
   {
-    title: "Verified hospitals create cases",
-    body: "Only verified healthcare organisations can create transplant cases. Recipients are referenced by an anonymous case identifier.",
+    title: "A hospital opens a case",
+    body: "Only a verified facility can do this — a teaching hospital in Accra or Kumasi, a regional hospital in Ho, and so on. The patient is listed as a code, not a newspaper name.",
   },
   {
-    title: "Matching",
-    body: "The system filters using configurable criteria such as stated organ preference, verification status and region. Results are queued as Potential Match — Requires Clinical Review.",
+    title: "The system makes a shortlist",
+    body: "It looks at organ, region and whether you are still on the registry. Every result is labelled Potential Match — Requires Clinical Review. That label is the point.",
   },
   {
-    title: "Clinical review by authorised staff",
-    body: "Healthcare staff start review, request more information, reject a match, or record a team decision. Hopebridge Ghana never auto-approves a transplant.",
+    title: "The hospital team reviews",
+    body: "Staff can start review, ask for more, reject a name, or record what the team decided. Hopebridge never clicks “yes” for them.",
   },
 ];
 
@@ -28,16 +29,22 @@ export default function HowItWorksPage() {
   return (
     <div>
       <PublicHeader />
+      <div className="kente-bar" />
       <div className="mx-auto max-w-6xl px-4 py-12">
-        <PageIntro eyebrow="Process" title="How Hopebridge Ghana works">
-          Donor registers, a healthcare case is created, potential matches are
-          identified, authorised staff review, then clinical teams complete
-          verification at the facility.
+        <Photo
+          src="/images/ghana-market.jpg"
+          alt="People buying and selling in a Ghanaian market"
+          caption="The registry is for these streets — not a brochure."
+          className="mb-10 min-h-64 md:min-h-80"
+        />
+        <PageIntro title="How it works">
+          You write the intention. The hospital runs the case. Doctors finish it
+          in the theatre, not in this app.
         </PageIntro>
         <ol className="mt-8 space-y-4">
           {steps.map((step, index) => (
             <li key={step.title} className="card flex gap-4 p-6">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--ol-primary)] font-semibold text-white">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--ol-clay)] font-semibold text-white">
                 {index + 1}
               </span>
               <div>

@@ -26,7 +26,7 @@ export default async function DonorDashboardPage() {
       <div className="mt-6 grid gap-4 md:grid-cols-3">
         <div className="card p-5">
           <p className="text-sm text-[var(--ol-muted)]">Registration</p>
-          <p className="mt-2 text-xl font-semibold">{donor.registrationRef}</p>
+          <p className="mt-2 text-xl font-semibold text-[var(--ol-clay)]">{donor.registrationRef}</p>
           <div className="mt-3"><StatusBadge status={donor.status} /></div>
         </div>
         <div className="card p-5">

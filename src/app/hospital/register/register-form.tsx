@@ -70,9 +70,10 @@ export default function HospitalRegisterForm() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="display text-4xl">Register a healthcare organisation</h1>
+      <h1 className="display text-4xl">Register your hospital</h1>
       <p className="mt-3 text-[var(--ol-muted)]">
-        Facilities are verified before staff can access donor cases and matching.
+        Teaching hospitals, regional hospitals, and other facilities can join.
+        We check the organisation before staff can see cases.
       </p>
       <form className="card mt-6 grid gap-4 p-6" onSubmit={submit}>
         {[
@@ -126,8 +127,8 @@ export default function HospitalRegisterForm() {
             ))}
           </select>
         </label>
-        {error && <p className="text-sm text-rose-700">{error}</p>}
-        <button className="btn-primary">Submit for verification</button>
+        {error && <p className="text-sm form-error">{error}</p>}
+        <button className="btn-clay">Submit for verification</button>
       </form>
     </div>
   );

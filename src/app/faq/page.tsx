@@ -4,27 +4,27 @@ import { PageIntro } from "@/components/PageIntro";
 const faqs = [
   {
     q: "If I register, will I definitely donate?",
-    a: "Registration records an intention. Actual donation depends on medical suitability, consent, next-of-kin discussions where appropriate, and applicable clinical protocols.",
+    a: "No. You are recording a wish. Whether donation happens still depends on the doctors, the moment, and what your family says at the hospital.",
   },
   {
-    q: "Does the software decide who receives an organ?",
-    a: "No. Matching in Hopebridge Ghana is a preliminary filter. Every result is queued for clinical review by authorised healthcare staff.",
+    q: "Does the software decide who gets an organ?",
+    a: "No. It only shortlists people who might fit. A clinician has to look at every name.",
   },
   {
-    q: "Will my name appear publicly?",
-    a: "No. Donor and recipient identities are not shown on public pages. Healthcare staff see registration and case references, not a public profile.",
+    q: "Will my name show on the internet?",
+    a: "No. Public pages do not list donors or patients. Hospital staff see a reference number, a region and an age band.",
   },
   {
     q: "Can someone sell an organ here?",
-    a: "No. The platform is for altruistic donation only. There is no marketplace, pricing or payment for organs.",
+    a: "No. There is no price, no wallet, no marketplace. If someone asks you to pay or be paid, that is not Hopebridge.",
   },
   {
-    q: "Who operates Hopebridge Ghana?",
-    a: "Hopebridge Ghana is the national donor-intention and hospital coordination platform. It operates in line with applicable Ghanaian laws, regulations and clinical protocols. Transplant decisions remain with authorised clinical teams.",
+    q: "Who runs this?",
+    a: "Hopebridge Ghana keeps the registry. Transplant decisions stay with the hospital team.",
   },
   {
-    q: "What phone format should I use?",
-    a: "Use the Ghana format +233 followed by 9 digits, for example +233241234567.",
+    q: "What phone number should I use?",
+    a: "Ghana numbers, +233 and nine digits. Example: +233241234567.",
   },
 ];
 
@@ -32,8 +32,9 @@ export default function FaqPage() {
   return (
     <div>
       <PublicHeader />
+      <div className="kente-bar" />
       <div className="mx-auto max-w-3xl px-4 py-12">
-        <PageIntro eyebrow="Help" title="Frequently asked questions" />
+        <PageIntro title="Questions people actually ask" />
         <div className="space-y-4">
           {faqs.map((item) => (
             <details key={item.q} className="card p-5">

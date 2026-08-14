@@ -13,9 +13,19 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://hopebridge-ghana.vercel.app"),
   title: "Hopebridge Ghana",
   description:
-    "Hopebridge Ghana is the national platform for organ-donation awareness, donor-intention registration and healthcare coordination.",
+    "Record a donor intention in Ghana. Tell your family, then write it down. Hospitals review matches. Doctors decide.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico?v=3", sizes: "48x48" },
+      { url: "/icon.svg?v=3", type: "image/svg+xml" },
+      { url: "/icon.png?v=3", type: "image/png", sizes: "64x64" },
+    ],
+    apple: [{ url: "/apple-icon.png?v=3", sizes: "180x180" }],
+    shortcut: "/favicon.ico?v=3",
+  },
 };
 
 export default function RootLayout({

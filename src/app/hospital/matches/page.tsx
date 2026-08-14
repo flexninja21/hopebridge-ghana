@@ -46,7 +46,7 @@ export default async function HospitalMatchesPage() {
             {matches.map((match) => (
               <tr key={match.id} className="border-t border-[var(--ol-line)]">
                 <td className="p-4">
-                  <Link className="font-semibold text-[var(--ol-primary)]" href={`/hospital/matches/${match.id}`}>
+                  <Link className="font-semibold text-[var(--ol-clay)]" href={`/hospital/matches/${match.id}`}>
                     {match.matchRef}
                   </Link>
                 </td>

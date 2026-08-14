@@ -71,10 +71,10 @@ export default function RegisterDonorForm() {
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--ol-gold)]">
         Donor intention
       </p>
-      <h1 className="display mt-2 text-4xl">Register your intention</h1>
+      <h1 className="display mt-2 text-4xl">Write down your intention</h1>
       <p className="mt-3 text-[var(--ol-muted)]">
-        Selecting an organ records your intention. A clinical team confirms
-        eligibility before any donation can proceed.
+        This is not a promise that donation will happen. It is a note for your
+        family and for the hospital, in your own name.
       </p>
       <div className="mt-6 flex flex-wrap gap-2 text-sm">
         {["Details", "Preferences", "Consent", "Confirmation"].map((label, index) => (
@@ -82,8 +82,8 @@ export default function RegisterDonorForm() {
             key={label}
             className={`rounded-full px-3 py-1 ${
               step === index + 1
-                ? "bg-[var(--ol-primary)] text-white"
-                : "bg-white text-[var(--ol-muted)]"
+                ? "bg-[var(--ol-clay)] text-white"
+                : "bg-[var(--ol-sand)] text-[var(--ol-muted)]"
             }`}
           >
             {index + 1}. {label}
@@ -149,7 +149,7 @@ export default function RegisterDonorForm() {
           <Field label="Password">
             <input className="input" type="password" required minLength={10} value={form.password} onChange={(e) => update("password", e.target.value)} />
           </Field>
-          <button className="btn-primary">Continue</button>
+          <button className="btn-clay">Continue</button>
         </form>
       )}
 
@@ -191,10 +191,10 @@ export default function RegisterDonorForm() {
               </label>
             ))}
           </div>
-          {error && <p className="mt-3 text-sm text-rose-700">{error}</p>}
+          {error && <p className="mt-3 text-sm form-error">{error}</p>}
           <div className="mt-6 flex gap-3">
             <button type="button" className="btn-secondary" onClick={() => setStep(1)}>Back</button>
-            <button className="btn-primary">Continue</button>
+            <button className="btn-clay">Continue</button>
           </div>
         </form>
       )}
@@ -215,10 +215,10 @@ export default function RegisterDonorForm() {
             />
             I confirm these statements and understand this is a donor-intention registry.
           </label>
-          {error && <p className="mt-3 text-sm text-rose-700">{error}</p>}
+          {error && <p className="mt-3 text-sm form-error">{error}</p>}
           <div className="mt-6 flex gap-3">
             <button type="button" className="btn-secondary" onClick={() => setStep(2)}>Back</button>
-            <button className="btn-primary">Submit intention</button>
+            <button className="btn-clay">Submit intention</button>
           </div>
         </form>
       )}
@@ -232,7 +232,7 @@ export default function RegisterDonorForm() {
             review this record. Please discuss your intention with your family or next
             of kin where appropriate.
           </p>
-          <button className="btn-primary mt-6" onClick={() => router.push("/dashboard")}>
+          <button className="btn-clay mt-6" onClick={() => router.push("/dashboard")}>
             Go to dashboard
           </button>
         </div>

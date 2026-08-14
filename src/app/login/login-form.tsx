@@ -44,13 +44,16 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-12">
+    <div className="flex min-h-screen flex-col">
+      <div className="kente-bar" />
+      <div className="flex flex-1 items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
         <Logo />
         <div className="card mt-6 p-6">
           <h1 className="display text-3xl">Sign in</h1>
           <p className="mt-2 text-sm text-[var(--ol-muted)]">
-            Sign in with your Hopebridge Ghana email and password.
+            Use the email you registered with. Donors, hospital staff and
+            administrators each have their own workspace.
           </p>
           <form onSubmit={onSubmit} className="mt-6 space-y-4">
             <div>
@@ -61,18 +64,19 @@ export default function LoginForm() {
               <label className="label" htmlFor="password">Password</label>
               <input className="input" id="password" name="password" type="password" required autoComplete="current-password" />
             </div>
-            {error && <p className="text-sm text-rose-700">{error}</p>}
-            <button className="btn-primary w-full" disabled={loading}>
+            {error && <p className="text-sm form-error">{error}</p>}
+            <button className="btn-clay w-full" disabled={loading}>
               {loading ? "Signing in…" : "Sign in"}
             </button>
           </form>
           <p className="mt-4 text-sm text-[var(--ol-muted)]">
             New here?{" "}
-            <Link className="font-semibold text-[var(--ol-primary)]" href="/register-donor">
+            <Link className="font-semibold text-[var(--ol-clay)]" href="/register-donor">
               Register a donor intention
             </Link>
           </p>
         </div>
+      </div>
       </div>
     </div>
   );

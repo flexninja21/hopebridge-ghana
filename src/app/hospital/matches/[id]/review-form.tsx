@@ -48,8 +48,8 @@ export default function MatchReviewForm({
     <form className="card p-6" onSubmit={submit}>
       <h2 className="font-semibold">Record a review action</h2>
       <p className="mt-2 text-sm text-[var(--ol-muted)]">
-        Only legal next steps for the current status are listed. Transplant
-        decisions stay with the authorised healthcare team.
+        These actions update the case. The transplant decision stays with the
+        doctors, not this form.
       </p>
       <label className="mt-4 block">
         <span className="label">Action</span>

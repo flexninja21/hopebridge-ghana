@@ -37,15 +37,15 @@ export default async function HospitalDashboardPage() {
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <div className="card p-6">
           <p className="text-sm text-[var(--ol-muted)]">Active cases</p>
-          <p className="mt-2 display text-4xl">{cases}</p>
-          <Link href="/hospital/cases" className="mt-4 inline-block text-sm font-semibold text-[var(--ol-primary)]">
+          <p className="mt-2 display text-4xl text-[var(--ol-clay)]">{cases}</p>
+          <Link href="/hospital/cases" className="mt-4 inline-block text-sm font-semibold text-[var(--ol-clay)]">
             Manage cases
           </Link>
         </div>
         <div className="card p-6">
           <p className="text-sm text-[var(--ol-muted)]">Potential matches awaiting review</p>
-          <p className="mt-2 display text-4xl">{matches}</p>
-          <Link href="/hospital/matches" className="mt-4 inline-block text-sm font-semibold text-[var(--ol-primary)]">
+          <p className="mt-2 display text-4xl text-[var(--ol-clay)]">{matches}</p>
+          <Link href="/hospital/matches" className="mt-4 inline-block text-sm font-semibold text-[var(--ol-clay)]">
             Review matches
           </Link>
         </div>
