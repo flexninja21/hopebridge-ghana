@@ -1,0 +1,27 @@
+flowchart LR
+  V[Visitor]
+  D[Donor]
+  S[Healthcare staff]
+  A[System admin]
+
+  subgraph Hopebridge Ghana
+    UC1([Read education pages])
+    UC2([Record donor intention])
+    UC3([Withdraw intention])
+    UC4([Register hospital])
+    UC5([Verify donor or hospital])
+    UC6([Open anonymised case])
+    UC7([Review potential match])
+    UC8([Read audit log])
+    UC9([Configure matching factors])
+  end
+
+  V --> UC1
+  D --> UC2
+  D --> UC3
+  S --> UC4
+  S --> UC6
+  S --> UC7
+  A --> UC5
+  A --> UC8
+  A --> UC9

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1100" viewBox="0 0 1680 1100">
+  <rect width="1680" height="1100" fill="#ffffff"/>
+  
+  <text x="840.0" y="28" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">Logical entity-relationship diagram</text>
+<rect x="40" y="60" width="200" height="128" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="40" y="60" width="200" height="28" rx="0" fill="#C5E8F5" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="140.0" y="79" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">User</text>
+<text x="50" y="106" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">PK id</text>
+<text x="50" y="124" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   email</text>
+<text x="50" y="142" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   fullName</text>
+<text x="50" y="160" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   role</text>
+<text x="50" y="178" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   status</text>
+<rect x="320" y="60" width="210" height="146" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="320" y="60" width="210" height="28" rx="0" fill="#C5E8F5" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="425.0" y="79" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">DonorProfile</text>
+<text x="330" y="106" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">PK id</text>
+<text x="330" y="124" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK userId</text>
+<text x="330" y="142" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK regionId</text>
+<text x="330" y="160" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   registrationRef</text>
+<text x="330" y="178" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   status</text>
+<text x="330" y="196" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   consentStatus</text>
+<rect x="620" y="60" width="200" height="128" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="620" y="60" width="200" height="28" rx="0" fill="#C5E8F5" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="720.0" y="79" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">NextOfKin</text>
+<text x="630" y="106" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">PK id</text>
+<text x="630" y="124" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK donorProfileId</text>
+<text x="630" y="142" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   fullName</text>
+<text x="630" y="160" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   relationship</text>
+<text x="630" y="178" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   phone</text>
+<rect x="900" y="60" width="200" height="110" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="900" y="60" width="200" height="28" rx="0" fill="#C5E8F5" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1000.0" y="79" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">DonorPreference</text>
+<text x="910" y="106" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">PK id</text>
+<text x="910" y="124" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK donorProfileId</text>
+<text x="910" y="142" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK organTypeId</text>
+<text x="910" y="160" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   intended</text>
+<rect x="1180" y="60" width="200" height="110" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="1180" y="60" width="200" height="28" rx="0" fill="#C5E8F5" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1280.0" y="79" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">ConsentRecord</text>
+<text x="1190" y="106" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">PK id</text>
+<text x="1190" y="124" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK donorProfileId</text>
+<text x="1190" y="142" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   version</text>
+<text x="1190" y="160" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   acceptedAt</text>
+<rect x="1460" y="60" width="170" height="92" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="1460" y="60" width="170" height="28" rx="0" fill="#C5E8F5" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1545.0" y="79" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">OrganType</text>
+<text x="1470" y="106" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">PK id</text>
+<text x="1470" y="124" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   code</text>
+<text x="1470" y="142" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   name</text>
+<rect x="40" y="320" width="200" height="110" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="40" y="320" width="200" height="28" rx="0" fill="#C5E8F5" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="140.0" y="339" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">HealthcareStaff</text>
+<text x="50" y="366" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">PK id</text>
+<text x="50" y="384" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK userId</text>
+<text x="50" y="402" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK organisationId</text>
+<text x="50" y="420" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   jobTitle</text>
+<rect x="320" y="320" width="230" height="128" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="320" y="320" width="230" height="28" rx="0" fill="#C5E8F5" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="435.0" y="339" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">HealthcareOrganisation</text>
+<text x="330" y="366" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">PK id</text>
+<text x="330" y="384" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK regionId</text>
+<text x="330" y="402" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   organisationRef</text>
+<text x="330" y="420" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   name</text>
+<text x="330" y="438" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   verificationStatus</text>
+<rect x="640" y="320" width="170" height="92" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="640" y="320" width="170" height="28" rx="0" fill="#C5E8F5" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="725.0" y="339" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">Region</text>
+<text x="650" y="366" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">PK id</text>
+<text x="650" y="384" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   name</text>
+<text x="650" y="402" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   capital</text>
+<rect x="900" y="300" width="220" height="182" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="900" y="300" width="220" height="28" rx="0" fill="#C5E8F5" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1010.0" y="319" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">DonationCase</text>
+<text x="910" y="346" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">PK id</text>
+<text x="910" y="364" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK organisationId</text>
+<text x="910" y="382" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK createdByStaffId</text>
+<text x="910" y="400" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK organTypeId</text>
+<text x="910" y="418" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK regionId</text>
+<text x="910" y="436" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   caseRef</text>
+<text x="910" y="454" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   recipientRef</text>
+<text x="910" y="472" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   status</text>
+<rect x="1220" y="300" width="220" height="182" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="1220" y="300" width="220" height="28" rx="0" fill="#C5E8F5" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1330.0" y="319" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">PotentialMatch</text>
+<text x="1230" y="346" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">PK id</text>
+<text x="1230" y="364" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK caseId</text>
+<text x="1230" y="382" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK donorProfileId</text>
+<text x="1230" y="400" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK organTypeId</text>
+<text x="1230" y="418" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK regionId</text>
+<text x="1230" y="436" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   matchRef</text>
+<text x="1230" y="454" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   status</text>
+<text x="1230" y="472" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   score</text>
+<rect x="1480" y="320" width="180" height="128" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="1480" y="320" width="180" height="28" rx="0" fill="#C5E8F5" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1570.0" y="339" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">MatchReview</text>
+<text x="1490" y="366" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">PK id</text>
+<text x="1490" y="384" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK matchId</text>
+<text x="1490" y="402" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK reviewerUserId</text>
+<text x="1490" y="420" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   action</text>
+<text x="1490" y="438" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   notes</text>
+<rect x="40" y="560" width="200" height="128" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="40" y="560" width="200" height="28" rx="0" fill="#C5E8F5" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="140.0" y="579" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">AuditLog</text>
+<text x="50" y="606" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">PK id</text>
+<text x="50" y="624" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK actorUserId</text>
+<text x="50" y="642" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   action</text>
+<text x="50" y="660" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   resource</text>
+<text x="50" y="678" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   status</text>
+<rect x="320" y="560" width="200" height="128" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="320" y="560" width="200" height="28" rx="0" fill="#C5E8F5" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="420.0" y="579" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">Notification</text>
+<text x="330" y="606" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">PK id</text>
+<text x="330" y="624" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK userId</text>
+<text x="330" y="642" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   title</text>
+<text x="330" y="660" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   type</text>
+<text x="330" y="678" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   readAt</text>
+<rect x="580" y="560" width="200" height="128" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="580" y="560" width="200" height="28" rx="0" fill="#C5E8F5" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="680.0" y="579" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">DomainEvent</text>
+<text x="590" y="606" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">PK id</text>
+<text x="590" y="624" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   type</text>
+<text x="590" y="642" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   aggregate</text>
+<text x="590" y="660" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   aggregateId</text>
+<text x="590" y="678" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   status</text>
+<rect x="860" y="560" width="180" height="92" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="860" y="560" width="180" height="28" rx="0" fill="#C5E8F5" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="950.0" y="579" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">SystemConfig</text>
+<text x="870" y="606" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">PK id</text>
+<text x="870" y="624" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   key</text>
+<text x="870" y="642" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   value</text>
+<rect x="1120" y="560" width="210" height="128" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="1120" y="560" width="210" height="28" rx="0" fill="#C5E8F5" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1225.0" y="579" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">VerificationRecord</text>
+<text x="1130" y="606" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">PK id</text>
+<text x="1130" y="624" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">FK reviewerUserId</text>
+<text x="1130" y="642" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   entityType</text>
+<text x="1130" y="660" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   entityId</text>
+<text x="1130" y="678" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1a1a1a">   decision</text>
+<line x1="240" y1="100" x2="320" y2="100" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="246" y1="93" x2="246" y2="107" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="314" y1="93" x2="314" y2="107" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="530" y1="110" x2="620" y2="100" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="536" y1="103" x2="536" y2="117" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="620" y1="100" x2="612" y2="93" stroke="#1a1a1a" stroke-width="1.6"/><line x1="620" y1="100" x2="612" y2="107" stroke="#1a1a1a" stroke-width="1.6"/><line x1="620" y1="100" x2="612" y2="100" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="530" y1="130" x2="900" y2="100" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="536" y1="123" x2="536" y2="137" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="900" y1="100" x2="892" y2="93" stroke="#1a1a1a" stroke-width="1.6"/><line x1="900" y1="100" x2="892" y2="107" stroke="#1a1a1a" stroke-width="1.6"/><line x1="900" y1="100" x2="892" y2="100" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="240" y1="370" x2="320" y2="370" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="246" y1="363" x2="246" y2="377" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="320" y1="370" x2="312" y2="363" stroke="#1a1a1a" stroke-width="1.6"/><line x1="320" y1="370" x2="312" y2="377" stroke="#1a1a1a" stroke-width="1.6"/><line x1="320" y1="370" x2="312" y2="370" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="550" y1="360" x2="640" y2="360" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="556" y1="353" x2="556" y2="367" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="640" y1="360" x2="632" y2="353" stroke="#1a1a1a" stroke-width="1.6"/><line x1="640" y1="360" x2="632" y2="367" stroke="#1a1a1a" stroke-width="1.6"/><line x1="640" y1="360" x2="632" y2="360" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="550" y1="400" x2="900" y2="340" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="556" y1="393" x2="556" y2="407" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="900" y1="340" x2="892" y2="333" stroke="#1a1a1a" stroke-width="1.6"/><line x1="900" y1="340" x2="892" y2="347" stroke="#1a1a1a" stroke-width="1.6"/><line x1="900" y1="340" x2="892" y2="340" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1120" y1="370" x2="1220" y2="350" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1126" y1="363" x2="1126" y2="377" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1220" y1="350" x2="1212" y2="343" stroke="#1a1a1a" stroke-width="1.6"/><line x1="1220" y1="350" x2="1212" y2="357" stroke="#1a1a1a" stroke-width="1.6"/><line x1="1220" y1="350" x2="1212" y2="350" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1440" y1="350" x2="1480" y2="370" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1446" y1="343" x2="1446" y2="357" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1480" y1="370" x2="1472" y2="363" stroke="#1a1a1a" stroke-width="1.6"/><line x1="1480" y1="370" x2="1472" y2="377" stroke="#1a1a1a" stroke-width="1.6"/><line x1="1480" y1="370" x2="1472" y2="370" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="425.0" y1="206" x2="1260" y2="300" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="425.0" y1="205" x2="425.0" y2="219" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1260" y1="300" x2="1268" y2="293" stroke="#1a1a1a" stroke-width="1.6"/><line x1="1260" y1="300" x2="1268" y2="307" stroke="#1a1a1a" stroke-width="1.6"/><line x1="1260" y1="300" x2="1268" y2="300" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1460" y1="100" x2="1100" y2="110" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1100" y1="110" x2="1108" y2="103" stroke="#1a1a1a" stroke-width="1.6"/><line x1="1100" y1="110" x2="1108" y2="117" stroke="#1a1a1a" stroke-width="1.6"/><line x1="1100" y1="110" x2="1108" y2="110" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1456" y1="93" x2="1456" y2="107" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="70" y1="188" x2="70" y2="320" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="70" y1="187" x2="70" y2="201" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="70" y1="307" x2="70" y2="321" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="120" y1="188" x2="120" y2="560" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="120" y1="187" x2="120" y2="201" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="120" y1="560" x2="128" y2="553" stroke="#1a1a1a" stroke-width="1.6"/><line x1="120" y1="560" x2="128" y2="567" stroke="#1a1a1a" stroke-width="1.6"/><line x1="120" y1="560" x2="128" y2="560" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="240" y1="150" x2="320" y2="580" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="238" y1="143" x2="238" y2="157" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="320" y1="580" x2="312" y2="573" stroke="#1a1a1a" stroke-width="1.6"/><line x1="320" y1="580" x2="312" y2="587" stroke="#1a1a1a" stroke-width="1.6"/><line x1="320" y1="580" x2="312" y2="580" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="530" y1="170" x2="1180" y2="110" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="534" y1="163" x2="534" y2="177" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1180" y1="110" x2="1172" y2="103" stroke="#1a1a1a" stroke-width="1.6"/><line x1="1180" y1="110" x2="1172" y2="117" stroke="#1a1a1a" stroke-width="1.6"/><line x1="1180" y1="110" x2="1172" y2="110" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="840" y="1075" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1a1a1a">Crow's foot = one-to-many. Bar = exactly one. PK / FK marked on attributes.</text>
+</svg>

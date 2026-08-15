@@ -18,20 +18,7 @@ Production: **Vercel** (Next.js) + **Neon Postgres**. Local: same Prisma schema 
 5. **Persistence:** Prisma models plus a `DomainEvent` outbox
 6. **Sagas:** compensating workflows (`src/server/sagas`) driven from the outbox
 
-```mermaid
-flowchart LR
-  Visitor[Visitor / Donor / Staff / Admin]
-  UI[Next.js App Router]
-  API[REST route handlers]
-  Svc[Domain services]
-  DB[(Neon Postgres)]
-  Outbox[DomainEvent outbox]
-  Saga[Withdraw saga]
-
-  Visitor --> UI --> API --> Svc --> DB
-  Svc --> Outbox --> Saga
-  Saga --> DB
-```
+![Layered architecture](diagrams/layers.png){ height=5.5cm }
 
 ## Key design choice vs a blood-notification app
 
@@ -43,142 +30,39 @@ That keeps matching, RBAC, consent and audit in one platform while leaving clini
 
 ## Use-case diagram
 
-```mermaid
-flowchart TB
-  subgraph actors [Actors]
-    V[Visitor]
-    D[Donor]
-    S[Healthcare staff]
-    A[System admin]
-  end
-  subgraph system [Hopebridge Ghana]
-    UC1[Read education pages]
-    UC2[Record donor intention]
-    UC3[Withdraw intention]
-    UC4[Register hospital]
-    UC5[Verify donor or hospital]
-    UC6[Open anonymised case]
-    UC7[Review potential match]
-    UC8[Read audit log]
-    UC9[Configure matching factors]
-  end
-  V --> UC1
-  D --> UC2
-  D --> UC3
-  S --> UC4
-  S --> UC6
-  S --> UC7
-  A --> UC5
-  A --> UC8
-  A --> UC9
-```
+Visitor, donor, healthcare staff and system admin. Ovals are the use cases the examination MVP actually implements.
+
+![Use-case diagram](diagrams/usecase.png){ height=11cm }
 
 ## Sequence: create case and list potential matches
 
-```mermaid
-sequenceDiagram
-  actor Staff
-  participant API
-  participant CaseSvc as Case service
-  participant Match as evaluatePreliminaryMatch
-  participant DB
+Verified staff open an anonymised case. Matching is a filter. Every insert is still labelled clinical review required.
 
-  Staff->>API: POST /api/cases
-  API->>CaseSvc: createCase(organ, region)
-  CaseSvc->>DB: insert DonationCase
-  CaseSvc->>DB: load verified donors
-  loop each donor
-    CaseSvc->>Match: eligible?
-    alt eligible
-      CaseSvc->>DB: insert PotentialMatch (clinical review required)
-    end
-  end
-  CaseSvc-->>Staff: case ref + match list
-```
+![Sequence: create case and list potential matches](diagrams/sequence-create-case.png){ height=11cm }
 
 ## Sequence: withdraw saga
 
-```mermaid
-sequenceDiagram
-  actor Donor
-  participant API
-  participant DonorSvc as Donor service
-  participant DB
-  participant Saga as Withdraw saga
+Consent is committed first. Compensation (supersede matches, notify) runs after, so a later notify failure cannot undo the withdraw.
 
-  Donor->>API: POST /api/donors/me/withdraw
-  API->>DonorSvc: withdraw()
-  DonorSvc->>DB: donor WITHDRAWN + audit + DomainEvent PENDING
-  DonorSvc-->>Donor: 200 (consent already committed)
-  DonorSvc->>Saga: compensate(event)
-  Saga->>DB: supersede open matches
-  Saga->>DB: notify staff + donor
-  Saga->>DB: event PROCESSED, WITHDRAW_SAGA_COMPLETED
-```
+![Sequence: withdraw saga](diagrams/sequence-withdraw.png){ height=11cm }
 
 ## Activity: donor registration to verification
 
-```mermaid
-flowchart TD
-  A[Visitor opens register] --> B[Complete profile, next of kin, organs, consent]
-  B --> C[Account created: AWAITING_VERIFICATION]
-  C --> D{Admin reviews}
-  D -->|Verify| E[VERIFIED_DONOR]
-  D -->|Leave pending| C
-  E --> F[Eligible for preliminary matching]
-  C --> G[Donor may withdraw]
-  E --> G
-  G --> H[WITHDRAWN terminal]
-```
+A donor may withdraw while still pending. Withdrawal is terminal.
+
+![Activity: donor registration to verification](diagrams/activity-register.png){ height=11cm }
 
 ## Component diagram
 
-```mermaid
-flowchart TB
-  subgraph app [hopebridge-ghana]
-    Pages[App Router pages]
-    Routes[API routes]
-    Auth[auth.service]
-    Donor[donor.service]
-    Org[organisation.service]
-    Case[case.service]
-    MatchSvc[match.service]
-    Admin[admin.service]
-    SM[state-machine]
-    M[matching]
-    Saga[withdraw.saga]
-    Prisma[Prisma client]
-  end
-  Pages --> Routes
-  Routes --> Auth & Donor & Org & Case & MatchSvc & Admin
-  Donor --> SM
-  MatchSvc --> SM
-  MatchSvc --> M
-  Donor --> Saga
-  Auth & Donor & Org & Case & MatchSvc & Admin --> Prisma
-```
+UI talks only to REST routes. Routes call services. Matching and state machines stay in domain helpers. Prisma is the only persistence door.
+
+![Component diagram](diagrams/component.png){ height=10.5cm }
 
 ## Database (logical ER)
 
 Relational entities: User, DonorProfile, DonorPreference, NextOfKin, ConsentRecord, HealthcareOrganisation, HealthcareStaff, DonationCase, OrganType, Region, PotentialMatch, MatchReview, Notification, AuditLog, VerificationRecord, SystemConfig, DomainEvent, RateLimitWindow.
 
-```mermaid
-erDiagram
-  User ||--o| DonorProfile : has
-  User ||--o| HealthcareStaff : has
-  User ||--o{ AuditLog : acts
-  User ||--o{ Notification : receives
-  DonorProfile ||--o| NextOfKin : names
-  DonorProfile ||--o{ DonorPreference : intends
-  DonorProfile }o--|| Region : livesIn
-  HealthcareStaff }o--|| HealthcareOrganisation : employedBy
-  HealthcareOrganisation }o--|| Region : locatedIn
-  DonationCase }o--|| HealthcareOrganisation : openedBy
-  DonationCase }o--|| OrganType : requests
-  PotentialMatch }o--|| DonationCase : for
-  PotentialMatch }o--|| DonorProfile : candidate
-  MatchReview }o--|| PotentialMatch : records
-```
+![Logical ER diagram](diagrams/er.png){ height=10.5cm }
 
 Identifiers used in staff UIs:
 

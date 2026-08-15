@@ -1,0 +1,10 @@
+flowchart TD
+  A[Visitor opens register] --> B[Complete profile, next of kin, organs, consent]
+  B --> C[Account created: AWAITING_VERIFICATION]
+  C --> D{Admin reviews}
+  D -->|Verify| E[VERIFIED_DONOR]
+  D -->|Leave pending| C
+  E --> F[Eligible for preliminary matching]
+  C --> G[Donor may withdraw]
+  E --> G
+  G --> H[WITHDRAWN terminal]

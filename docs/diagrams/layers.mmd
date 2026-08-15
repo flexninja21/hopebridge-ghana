@@ -1,0 +1,12 @@
+flowchart LR
+  Visitor[Visitor / Donor / Staff / Admin]
+  UI[Next.js App Router]
+  API[REST route handlers]
+  Svc[Domain services]
+  DB[(Neon Postgres)]
+  Outbox[DomainEvent outbox]
+  Saga[Withdraw saga]
+
+  Visitor --> UI --> API --> Svc --> DB
+  Svc --> Outbox --> Saga
+  Saga --> DB

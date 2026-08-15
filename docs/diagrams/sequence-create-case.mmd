@@ -1,0 +1,19 @@
+sequenceDiagram
+  autonumber
+  actor Staff
+  participant API
+  participant CaseSvc as Case service
+  participant Match as evaluatePreliminaryMatch
+  participant DB as Neon Postgres
+
+  Staff->>API: POST /api/cases
+  API->>CaseSvc: createCase(organ, region)
+  CaseSvc->>DB: insert DonationCase
+  CaseSvc->>DB: load verified donors
+  loop each donor
+    CaseSvc->>Match: eligible?
+    alt eligible
+      CaseSvc->>DB: insert PotentialMatch<br/>(clinical review required)
+    end
+  end
+  CaseSvc-->>Staff: case ref + match list

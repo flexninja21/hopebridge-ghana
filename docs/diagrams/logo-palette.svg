@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="220" viewBox="0 0 960 220">
+  <rect width="960" height="220" fill="#ffffff"/>
+  <g font-family="Helvetica, Arial, sans-serif">
+    <rect x="20" y="24" width="140" height="140" rx="10" fill="#c44b1a"/>
+    <text x="90" y="188" text-anchor="middle" font-size="14" fill="#1c2a24">Clay #c44b1a</text>
+    <rect x="180" y="24" width="140" height="140" rx="10" fill="#0c5c4d"/>
+    <text x="250" y="188" text-anchor="middle" font-size="14" fill="#1c2a24">Teal #0c5c4d</text>
+    <rect x="340" y="24" width="140" height="140" rx="10" fill="#083f36"/>
+    <text x="410" y="188" text-anchor="middle" font-size="14" fill="#1c2a24">Teal dark #083f36</text>
+    <rect x="500" y="24" width="140" height="140" rx="10" fill="#c9922a"/>
+    <text x="570" y="188" text-anchor="middle" font-size="14" fill="#1c2a24">Gold #c9922a</text>
+    <rect x="660" y="24" width="140" height="140" rx="10" fill="#f6efe4" stroke="#e4d5c3"/>
+    <text x="730" y="188" text-anchor="middle" font-size="14" fill="#1c2a24">Sand #f6efe4</text>
+    <rect x="820" y="24" width="120" height="140" rx="10" fill="#1c2a24"/>
+    <text x="880" y="188" text-anchor="middle" font-size="14" fill="#1c2a24">Ink #1c2a24</text>
+  </g>
+</svg>

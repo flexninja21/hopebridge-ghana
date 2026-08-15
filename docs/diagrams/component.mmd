@@ -1,0 +1,41 @@
+flowchart TB
+  subgraph UI
+    Pages[App Router pages]
+  end
+  subgraph API
+    Routes[REST route handlers]
+  end
+  subgraph Domain
+    Auth[auth.service]
+    Donor[donor.service]
+    Org[organisation.service]
+    Case[case.service]
+    MatchSvc[match.service]
+    Admin[admin.service]
+    SM[state-machine]
+    M[matching]
+    Saga[withdraw.saga]
+  end
+  subgraph Persistence
+    Prisma[Prisma client]
+    DB[(Neon Postgres)]
+  end
+
+  Pages --> Routes
+  Routes --> Auth
+  Routes --> Donor
+  Routes --> Org
+  Routes --> Case
+  Routes --> MatchSvc
+  Routes --> Admin
+  Donor --> SM
+  MatchSvc --> SM
+  MatchSvc --> M
+  Donor --> Saga
+  Auth --> Prisma
+  Donor --> Prisma
+  Org --> Prisma
+  Case --> Prisma
+  MatchSvc --> Prisma
+  Admin --> Prisma
+  Prisma --> DB

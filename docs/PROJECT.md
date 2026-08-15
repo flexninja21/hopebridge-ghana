@@ -17,9 +17,8 @@ This document is the consolidated examination write-up (requirements through fut
 | Testing | `docs/TESTING_REPORT.md` |
 | Technical debt | `docs/TECHNICAL_DEBT.md` |
 | User manual | `docs/USER_MANUAL.md` |
+| Brand and logo guide | `docs/BRAND_GUIDE.md` |
 | Examiner links | `Deployment_and_Source_Links.txt` |
-
----
 
 ## 1. Project title
 

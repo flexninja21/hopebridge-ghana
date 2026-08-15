@@ -1,0 +1,20 @@
+{
+  "theme": "neutral",
+  "themeVariables": {
+    "fontFamily": "Helvetica, Arial, sans-serif",
+    "fontSize": "16px",
+    "primaryColor": "#f6efe4",
+    "primaryTextColor": "#1a1a1a",
+    "primaryBorderColor": "#0c5c4d",
+    "lineColor": "#083f36",
+    "secondaryColor": "#fffaf3",
+    "tertiaryColor": "#e8dcc8",
+    "actorBkg": "#f6efe4",
+    "actorBorder": "#0c5c4d",
+    "actorTextColor": "#1a1a1a",
+    "signalColor": "#083f36",
+    "signalTextColor": "#1a1a1a",
+    "noteBkgColor": "#fffaf3",
+    "noteBorderColor": "#c9922a"
+  }
+}

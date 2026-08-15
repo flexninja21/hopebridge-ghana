@@ -1,0 +1,16 @@
+sequenceDiagram
+  autonumber
+  actor Donor
+  participant API
+  participant DonorSvc as Donor service
+  participant DB as Neon Postgres
+  participant Saga as Withdraw saga
+
+  Donor->>API: POST /api/donors/me/withdraw
+  API->>DonorSvc: withdraw()
+  DonorSvc->>DB: donor WITHDRAWN + audit + DomainEvent PENDING
+  DonorSvc-->>Donor: 200 (consent already committed)
+  DonorSvc->>Saga: compensate(event)
+  Saga->>DB: supersede open matches
+  Saga->>DB: notify staff + donor
+  Saga->>DB: event PROCESSED, WITHDRAW_SAGA_COMPLETED

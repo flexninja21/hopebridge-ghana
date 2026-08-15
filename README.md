@@ -106,3 +106,4 @@ SAKAI folder: `submission/22424139_HopebridgeGhana/`
 | User manual | `submission/22424139_HopebridgeGhana/User_Manual.pdf` |
 | Deployment and source links | `submission/22424139_HopebridgeGhana/Deployment_and_Source_Links.txt` |
 | Architecture (supporting) | `submission/22424139_HopebridgeGhana/Supporting_Files/Architecture.pdf` |
+| Brand and logo guide (supporting) | `submission/22424139_HopebridgeGhana/Supporting_Files/Brand_Logo_Guide.pdf` |

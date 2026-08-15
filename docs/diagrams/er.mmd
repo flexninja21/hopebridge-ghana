@@ -1,0 +1,15 @@
+erDiagram
+  User ||--o| DonorProfile : has
+  User ||--o| HealthcareStaff : has
+  User ||--o{ AuditLog : acts
+  User ||--o{ Notification : receives
+  DonorProfile ||--o| NextOfKin : names
+  DonorProfile ||--o{ DonorPreference : intends
+  DonorProfile }o--|| Region : livesIn
+  HealthcareStaff }o--|| HealthcareOrganisation : employedBy
+  HealthcareOrganisation }o--|| Region : locatedIn
+  DonationCase }o--|| HealthcareOrganisation : openedBy
+  DonationCase }o--|| OrganType : requests
+  PotentialMatch }o--|| DonationCase : for
+  PotentialMatch }o--|| DonorProfile : candidate
+  MatchReview }o--|| PotentialMatch : records

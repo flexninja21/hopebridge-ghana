@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 720 220">
+  <rect width="720" height="220" fill="#083f36"/>
+  <g transform="translate(56,56) scale(3.375)">
+    <rect width="32" height="32" rx="8" fill="#c44b1a"/>
+    <path d="M0 21h32v3.5C32 28.4 28.4 32 24.5 32h-17C3.6 32 0 28.4 0 24.5V21Z" fill="#083f36"/>
+    <path d="M6 21c4.2-9 15.8-9 20 0" fill="none" stroke="#fffaf3" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M11 21v5M21 21v5" fill="none" stroke="#fffaf3" stroke-width="2.1" stroke-linecap="round"/>
+    <circle cx="16" cy="8.2" r="2.5" fill="#c9922a"/>
+  </g>
+  <text x="188" y="108" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="700" fill="#ffffff">Hopebridge</text>
+  <text x="188" y="144" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#ffffff" fill-opacity="0.75">Ghana</text>
+</svg>
