@@ -1,6 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
-import { GHANA_REGIONS, ORGAN_TYPES, CONSENT_STATEMENTS } from "../src/lib/ghana";
+import { GHANA_CITIES_BY_REGION, GHANA_REGIONS, ORGAN_TYPES, CONSENT_STATEMENTS } from "../src/lib/ghana";
 import {
   CaseStatuses,
   DonorStatuses,
@@ -139,7 +139,7 @@ export async function seedDatabase(prisma: PrismaClient) {
     include: { healthcareStaff: true },
   });
 
-  await prisma.user.create({
+  const staffKumasiUser = await prisma.user.create({
     data: {
       email: "staff.kumasi@hopebridge.demo",
       phone: "+233241000012",
@@ -154,6 +154,7 @@ export async function seedDatabase(prisma: PrismaClient) {
         },
       },
     },
+    include: { healthcareStaff: true },
   });
 
   async function createDonor(opts: {
@@ -269,46 +270,207 @@ export async function seedDatabase(prisma: PrismaClient) {
     ref: "HB-D-00004",
   });
 
-  const donationCase = await prisma.donationCase.create({
-    data: {
-      caseRef: "HB-C-00001",
-      organisationId: harbourview.id,
-      createdByStaffId: staffAccraUser.healthcareStaff!.id,
-      organTypeId: organByCode.KIDNEY.id,
-      regionId: regionByName["Greater Accra"].id,
-      city: "Accra",
-      recipientRef: "HB-R-00001",
-      status: CaseStatuses.ACTIVE,
-      urgencyLabel: "TIME_SENSITIVE",
-      administrativeNotes:
-        "Kidney case opened for a time-sensitive recipient in Greater Accra.",
-    },
+  const extraDonors: Array<{
+    name: string;
+    relationship: string;
+    region: string;
+    city: string;
+    language: string;
+    organs: string[];
+    status?: string;
+  }> = [
+    { name: "Efua Lamptey", relationship: "Sister", region: "Greater Accra", city: "Tema", language: "Ga", organs: ["KIDNEY", "TISSUE"] },
+    { name: "Nii Armah Quaye", relationship: "Brother", region: "Greater Accra", city: "Teshie", language: "Ga", organs: ["KIDNEY", "LIVER", "HEART"] },
+    { name: "Akua Serwaa", relationship: "Mother", region: "Greater Accra", city: "Madina", language: "Twi", organs: ["TISSUE"] },
+    { name: "Yaw Poku", relationship: "Father", region: "Ashanti", city: "Obuasi", language: "Twi", organs: ["LIVER", "LUNGS"] },
+    { name: "Adwoa Baah", relationship: "Spouse", region: "Ashanti", city: "Ejisu", language: "Twi", organs: ["KIDNEY", "TISSUE"] },
+    { name: "Kofi Tetteh", relationship: "Brother", region: "Ashanti", city: "Konongo", language: "Twi", organs: ["TISSUE"] },
+    { name: "Esi Sarpong", relationship: "Sister", region: "Ashanti", city: "Kumasi", language: "Twi", organs: ["TISSUE"] },
+    { name: "Kwabena Addo", relationship: "Uncle", region: "Central", city: "Winneba", language: "Fante", organs: ["KIDNEY"] },
+    { name: "Afia Nyame", relationship: "Aunt", region: "Northern", city: "Yendi", language: "Dagbani", organs: ["KIDNEY"] },
+    { name: "Kweku Ibrahim", relationship: "Brother", region: "Eastern", city: "Koforidua", language: "Twi", organs: ["KIDNEY", "LIVER"] },
+    { name: "Maame Alhassan", relationship: "Mother", region: "Eastern", city: "Nkawkaw", language: "Twi", organs: ["TISSUE"], status: DonorStatuses.REGISTERED_AWAITING_VERIFICATION },
+    { name: "Kwesi Dapaah", relationship: "Father", region: "Volta", city: "Ho", language: "Ewe", organs: ["KIDNEY"] },
+    { name: "Akosua Kumi", relationship: "Sister", region: "Western", city: "Takoradi", language: "Fante", organs: ["KIDNEY", "TISSUE"] },
+    { name: "Kojo Asare", relationship: "Spouse", region: "Western", city: "Sekondi", language: "Fante", organs: ["HEART"] },
+    { name: "Abena Owusu", relationship: "Daughter", region: "Western North", city: "Sefwi Wiawso", language: "Twi", organs: ["KIDNEY"] },
+    { name: "Mensah Osei", relationship: "Son", region: "Ahafo", city: "Goaso", language: "Twi", organs: ["KIDNEY"] },
+    { name: "Ama Tagoe", relationship: "Sister", region: "Bono", city: "Sunyani", language: "Twi", organs: ["LIVER"] },
+    { name: "Yaw Bediako", relationship: "Brother", region: "Bono East", city: "Techiman", language: "Twi", organs: ["KIDNEY", "PANCREAS"] },
+    { name: "Adjoa Fosu", relationship: "Mother", region: "North East", city: "Walewale", language: "English", organs: ["KIDNEY"] },
+    { name: "Kofi Blay", relationship: "Father", region: "Oti", city: "Dambai", language: "Ewe", organs: ["TISSUE"] },
+    { name: "Esi Cudjoe", relationship: "Spouse", region: "Savannah", city: "Damongo", language: "English", organs: ["KIDNEY"] },
+    { name: "Akua Darkwah", relationship: "Sister", region: "Upper East", city: "Bolgatanga", language: "English", organs: ["KIDNEY"] },
+    { name: "Nana Adjei", relationship: "Uncle", region: "Upper West", city: "Wa", language: "English", organs: ["KIDNEY", "TISSUE"] },
+  ];
+
+  for (const [index, donor] of extraDonors.entries()) {
+    const n = index + 1;
+    const cities = GHANA_CITIES_BY_REGION[donor.region];
+    await createDonor({
+      email: `donor.${String(n).padStart(2, "0")}@hopebridge.demo`,
+      phone: `+233245${String(n).padStart(6, "0")}`,
+      name: donor.name,
+      dob: `${1978 + (n % 20)}-${String((n % 12) + 1).padStart(2, "0")}-12`,
+      region: donor.region,
+      city: cities.includes(donor.city) ? donor.city : cities[0],
+      language: donor.language,
+      organs: donor.organs,
+      status: donor.status ?? DonorStatuses.VERIFIED_DONOR,
+      kin: {
+        name: `${donor.relationship} of ${donor.name.split(" ")[0]}`,
+        relationship: donor.relationship,
+        phone: `+233246${String(n).padStart(6, "0")}`,
+      },
+      ref: `HB-D-${String(n + 4).padStart(5, "0")}`,
+    });
+  }
+
+  const donors = await prisma.donorProfile.findMany({
+    include: { preferences: { include: { organType: true } } },
   });
 
-  const amaDonor = ama.donorProfile!;
-  const result = evaluatePreliminaryMatch(
+  async function seedCase(opts: {
+    orgId: string;
+    staffId: string;
+    organCode: string;
+    region: string;
+    city: string;
+    urgency: "ROUTINE" | "TIME_SENSITIVE";
+    notes: string;
+  }) {
+    const caseCount = await prisma.donationCase.count();
+    const donationCase = await prisma.donationCase.create({
+      data: {
+        caseRef: `HB-C-${String(caseCount + 1).padStart(5, "0")}`,
+        organisationId: opts.orgId,
+        createdByStaffId: opts.staffId,
+        organTypeId: organByCode[opts.organCode].id,
+        regionId: regionByName[opts.region].id,
+        city: opts.city,
+        recipientRef: `HB-R-${String(caseCount + 1).padStart(5, "0")}`,
+        status: CaseStatuses.ACTIVE,
+        urgencyLabel: opts.urgency,
+        administrativeNotes: opts.notes,
+      },
+    });
+
+    for (const donor of donors) {
+      const result = evaluatePreliminaryMatch(
+        {
+          donorId: donor.id,
+          status: donor.status,
+          regionId: donor.regionId,
+          intendedOrganCodes: donor.preferences.map((pref) => pref.organType.code),
+          withdrawn: false,
+        },
+        { organCode: opts.organCode, regionId: donationCase.regionId },
+      );
+      if (!result.eligible) continue;
+      const matchCount = await prisma.potentialMatch.count();
+      await prisma.potentialMatch.create({
+        data: {
+          matchRef: `HB-M-${String(matchCount + 1).padStart(5, "0")}`,
+          caseId: donationCase.id,
+          donorProfileId: donor.id,
+          organTypeId: donationCase.organTypeId,
+          regionId: donationCase.regionId,
+          matchFactorsJson: JSON.stringify(result.factors),
+          score: result.score,
+          status: MatchStatuses.POTENTIAL_MATCH_CLINICAL_REVIEW_REQUIRED,
+        },
+      });
+    }
+
+    return donationCase;
+  }
+
+  const casesToSeed: Array<{
+    orgId: string;
+    staffId: string;
+    organCode: string;
+    region: string;
+    city: string;
+    urgency: "ROUTINE" | "TIME_SENSITIVE";
+    notes: string;
+  }> = [
     {
-      donorId: amaDonor.id,
-      status: amaDonor.status,
-      regionId: amaDonor.regionId,
-      intendedOrganCodes: amaDonor.preferences.map((p) => p.organType.code),
-      withdrawn: false,
+      orgId: harbourview.id,
+      staffId: staffAccraUser.healthcareStaff!.id,
+      organCode: "KIDNEY",
+      region: "Greater Accra",
+      city: "Accra",
+      urgency: "TIME_SENSITIVE",
+      notes: "Adult recipient referred from the renal clinic. Blood group and HLA work still with the clinical team.",
     },
-    { organCode: "KIDNEY", regionId: amaDonor.regionId },
-  );
+    {
+      orgId: harbourview.id,
+      staffId: staffAccraUser.healthcareStaff!.id,
+      organCode: "LIVER",
+      region: "Greater Accra",
+      city: "Tema",
+      urgency: "ROUTINE",
+      notes: "Recipient already known to the hepatology unit. Administrative match only.",
+    },
+    {
+      orgId: harbourview.id,
+      staffId: staffAccraUser.healthcareStaff!.id,
+      organCode: "HEART",
+      region: "Greater Accra",
+      city: "Accra",
+      urgency: "TIME_SENSITIVE",
+      notes: "Cardiology asked the registry to list verified donors in Greater Accra who included heart.",
+    },
+    {
+      orgId: harbourview.id,
+      staffId: staffAccraUser.healthcareStaff!.id,
+      organCode: "TISSUE",
+      region: "Greater Accra",
+      city: "Madina",
+      urgency: "ROUTINE",
+      notes: "Tissue request from the burns and reconstruction service.",
+    },
+    {
+      orgId: ridgeview.id,
+      staffId: staffKumasiUser.healthcareStaff!.id,
+      organCode: "KIDNEY",
+      region: "Ashanti",
+      city: "Kumasi",
+      urgency: "ROUTINE",
+      notes: "Recipient lives in Kumasi and is already under follow-up at Ridgeview.",
+    },
+    {
+      orgId: ridgeview.id,
+      staffId: staffKumasiUser.healthcareStaff!.id,
+      organCode: "LIVER",
+      region: "Ashanti",
+      city: "Obuasi",
+      urgency: "ROUTINE",
+      notes: "Recipient referred from Obuasi. Hepatology notes are attached on the paper file.",
+    },
+    {
+      orgId: ridgeview.id,
+      staffId: staffKumasiUser.healthcareStaff!.id,
+      organCode: "LUNGS",
+      region: "Ashanti",
+      city: "Kumasi",
+      urgency: "TIME_SENSITIVE",
+      notes: "Pulmonary team asked the registry for verified donors in Ashanti who included lungs.",
+    },
+    {
+      orgId: ridgeview.id,
+      staffId: staffKumasiUser.healthcareStaff!.id,
+      organCode: "TISSUE",
+      region: "Ashanti",
+      city: "Ejisu",
+      urgency: "ROUTINE",
+      notes: "Tissue request for a reconstruction case. Clinical ranking is still outstanding.",
+    },
+  ];
 
-  await prisma.potentialMatch.create({
-    data: {
-      matchRef: "HB-M-00001",
-      caseId: donationCase.id,
-      donorProfileId: amaDonor.id,
-      organTypeId: organByCode.KIDNEY.id,
-      regionId: amaDonor.regionId,
-      matchFactorsJson: JSON.stringify(result.factors),
-      score: result.score,
-      status: MatchStatuses.POTENTIAL_MATCH_CLINICAL_REVIEW_REQUIRED,
-    },
-  });
+  for (const item of casesToSeed) {
+    await seedCase(item);
+  }
 
   await prisma.notification.createMany({
     data: [
